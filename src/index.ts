@@ -74,6 +74,7 @@ import {
 import { env } from './environment'
 
 import { workqueueconfigHandler } from './api/workqueue/handler'
+import { systemReadyHandler } from './api/integration/handler'
 import getUserNotificationRoutes from './config/routes/userNotificationRoutes'
 import getVerifiableCredentialRoutes from './verifiable-credentials/routes'
 import {
@@ -668,14 +669,11 @@ export async function createServer() {
   server.route({
     method: 'GET',
     path: '/trigger/system/ready',
-    handler: (_request, h) => {
-      // Not implemented by default
-      // You can use this endpoint to for instance set up integration clients
-      return h.response().code(501)
-    },
+    handler: systemReadyHandler,
     options: {
-      tags: ['api', 'triggers'],
-      description: 'System ready endpoint'
+      tags: ['api', 'integration'],
+      description:
+        'Called by events on startup. Registers integrations in the events service using the provided bootstrap token.'
     }
   })
 
