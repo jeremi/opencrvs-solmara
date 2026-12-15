@@ -1,11 +1,5 @@
 # Changelog
 
-## 2.1.0
-
-### Bug fixes
-
-- Register the MOSIP integration on startup. Events calls `GET /trigger/system/ready` when it starts, and this endpoint now creates the MOSIP system client in events. Before this change the endpoint returned `501`, so `mosip-api` could not authenticate and stopped with `401 invalid_client`. Set `MOSIP_INTEGRATION_CLIENT_ID` and `MOSIP_INTEGRATION_CLIENT_SECRET` on the `countryconfig` service to the same values as `OPENCRVS_CLIENT_ID` and `OPENCRVS_CLIENT_SECRET` of `mosip-api`. If you leave both empty, events generates the credentials, and a National System Admin can see them on the Integrations page. When `NO_MOSIP` is set, the endpoint registers nothing.
-
 ## 2.0.0
 
 ### Breaking changes
