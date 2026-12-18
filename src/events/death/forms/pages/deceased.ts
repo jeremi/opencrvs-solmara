@@ -272,6 +272,7 @@ export const deceased = defineFormPage({
       id: 'deceased.dob',
       type: FieldType.DATE,
       required: true,
+      analytics: true,
       validation: [
         {
           message: {
@@ -318,6 +319,7 @@ export const deceased = defineFormPage({
       id: 'deceased.gender',
       type: FieldType.SELECT,
       required: true,
+      analytics: true,
       label: {
         defaultMessage: 'Sex',
         description: 'This is the label for the field',

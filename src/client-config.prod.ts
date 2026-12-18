@@ -18,31 +18,40 @@ export default defineClientConfig({
   REGISTER_BACKGROUND: { backgroundColor: '36304E' },
   DASHBOARDS: [
     {
-      id: 'registrations',
+      id: 'events',
       title: {
-        id: 'dashboard.registrationsTitle',
-        defaultMessage: 'Registrations Dashboard',
-        description: 'Menu item for registrations dashboard'
+        id: 'dashboard.eventsTitle',
+        defaultMessage: 'Events Dashboard',
+        description: 'Menu item for events dashboard'
       },
-      url: `https://metabase.${env.DOMAIN}/public/dashboard/03be04d6-bde0-4fa7-9141-21cea2a7518b#bordered=false&titled=false&refresh=300`
+      url: `https://metabase.${env.DOMAIN}/public/dashboard/e19223c0-8b58-426a-8d64-e346fe1c2e86#bordered=false&titled=false&refresh=300`
     },
     {
-      id: 'completeness',
+      id: 'vital-statistics',
       title: {
-        id: 'dashboard.completenessTitle',
-        defaultMessage: 'Completeness Dashboard',
-        description: 'Menu item for completeness dashboard'
+        id: 'dashboard.vitalStatisticsTitle',
+        defaultMessage: 'Vital Statistics Dashboard',
+        description: 'Menu item for vital statistics dashboard'
       },
-      url: `https://metabase.${env.DOMAIN}/public/dashboard/41940907-8542-4e18-a05d-2408e7e9838a#bordered=false&titled=false&refresh=300`
+      url: `https://metabase.${env.DOMAIN}/public/dashboard/990ec6d7-83d8-4a0a-8cd6-6473b92ebe80#bordered=false&titled=false&refresh=300`
     },
     {
-      id: 'registry',
+      id: 'performance',
       title: {
-        id: 'dashboard.registryTitle',
-        defaultMessage: 'Registry',
-        description: 'Menu item for registry dashboard'
+        id: 'dashboard.performanceTitle',
+        defaultMessage: 'Performance Dashboard',
+        description: 'Menu item for performance dashboard'
       },
-      url: `https://metabase.${env.DOMAIN}/public/dashboard/dc66b77a-79df-4f68-8fc8-5e5d5a2d7a35#bordered=false&titled=false&refresh=300`
+      url: `https://metabase.${env.DOMAIN}/public/dashboard/13f76fd7-b98d-4161-83aa-5c7d9183a049#bordered=false&titled=false&refresh=300`
+    },
+    {
+      id: 'leaderboards',
+      title: {
+        id: 'dashboard.leaderboardsTitle',
+        defaultMessage: 'Leaderboards',
+        description: 'Menu item for leaderboards dashboard'
+      },
+      url: `https://metabase.${env.DOMAIN}/public/dashboard/034d8aee-7968-49d5-a047-7cbf3d3e20e5#bordered=false&titled=false&refresh=300`
     }
   ],
   FEATURES: {}

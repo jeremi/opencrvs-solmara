@@ -122,6 +122,7 @@ export const informant = defineFormPage({
       id: 'informant.relation',
       type: FieldType.SELECT,
       required: true,
+      analytics: true,
       label: {
         defaultMessage: 'Informant type',
         description: 'This is the label for the field',

@@ -70,41 +70,6 @@ const mannerDeathTypeOptions = createSelectOptions(
   mannerDeathMessageDescriptors
 )
 
-export const SourceCauseDeathType = {
-  PHYSICIAN: 'PHYSICIAN',
-  LAY_REPORTED: 'LAY_REPORTED',
-  VERBAL_AUTOPSY: 'VERBAL_AUTOPSY',
-  MEDICALLY_CERTIFIED: 'MEDICALLY_CERTIFIED'
-} as const
-
-const sourceCauseDeathMessageDescriptors = {
-  PHYSICIAN: {
-    defaultMessage: 'Physician',
-    description: 'Label for form field: physician',
-    id: 'form.field.label.physician'
-  },
-  LAY_REPORTED: {
-    defaultMessage: 'Lay reported',
-    description: 'Label for form field: Lay reported',
-    id: 'form.field.label.layReported'
-  },
-  VERBAL_AUTOPSY: {
-    defaultMessage: 'Verbal autopsy',
-    description: 'Option for form field: verbalAutopsy',
-    id: 'form.field.label.verbalAutopsy'
-  },
-  MEDICALLY_CERTIFIED: {
-    defaultMessage: 'Medically Certified Cause of Death',
-    description: 'Option for form field: Method of Cause of Death',
-    id: 'form.field.label.medicallyCertified'
-  }
-} satisfies Record<keyof typeof SourceCauseDeathType, TranslationConfig>
-
-const sourceCauseDeathOptions = createSelectOptions(
-  SourceCauseDeathType,
-  sourceCauseDeathMessageDescriptors
-)
-
 export const PlaceOfDeath = {
   HEALTH_FACILITY: 'HEALTH_FACILITY',
   RESIDENTIAL_ADDRESS: 'RESIDENTIAL_ADDRESS',
@@ -180,6 +145,7 @@ export const eventDetails = defineFormPage({
       type: FieldType.DATE,
       required: true,
       secured: true,
+      analytics: true,
       validation: [
         {
           message: {
@@ -238,6 +204,7 @@ export const eventDetails = defineFormPage({
       type: FieldType.SELECT,
       required: true,
       secured: true,
+      analytics: true,
       label: {
         defaultMessage: 'Place of death',
         description: 'This is the label for the field',
@@ -250,6 +217,7 @@ export const eventDetails = defineFormPage({
       type: FieldType.LOCATION,
       required: true,
       secured: true,
+      analytics: true,
       label: {
         defaultMessage: 'Health Institution',
         description: 'This is the label for the field',
@@ -276,6 +244,7 @@ export const eventDetails = defineFormPage({
       required: true,
       hideLabel: true,
       secured: true,
+      analytics: true,
       label: {
         defaultMessage: 'Death location address',
         description: 'This is the label for the field',
@@ -323,6 +292,7 @@ export const eventDetails = defineFormPage({
       required: true,
       hideLabel: true,
       secured: true,
+      analytics: true,
       label: {
         defaultMessage: 'Death location address',
         description: 'This is the label for the field',
@@ -389,6 +359,7 @@ export const eventDetails = defineFormPage({
       id: 'eventDetails.mannerOfDeath',
       type: FieldType.SELECT,
       required: false,
+      analytics: true,
       label: {
         defaultMessage: 'Manner of death',
         description: 'This is the label for the field',
