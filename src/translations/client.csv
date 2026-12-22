@@ -832,7 +832,7 @@ event.birth.action.declare.form.section.child.field.gender.label,This is the lab
 event.birth.action.declare.form.section.child.field.name.label,This is the label for the field,Child's name,Nom de l'enfant
 event.birth.action.declare.form.section.child.field.placeOfBirth.label,This is the label for the field,Place of birth,Lieu de l'accouchement
 event.birth.action.declare.form.section.child.field.weightAtBirth.label,This is the label for the field,Weight at birth,Poids à la naissance
-event.birth.action.declare.form.section.child.field.weightAtBirth.postfix,This is the postfix for the weight field,Kilograms (kg),Kilograms (kg)
+event.birth.action.declare.form.section.child.field.weightAtBirth.postfix,This is the postfix for the weight field,Kilograms (kg),Kilogrammes (kg)
 event.birth.action.declare.form.section.documents.field.acquiredChildCourtDocument.label.fileName,This is the label for the file name,Acquired child court document,Document judiciaire relatif à l'enfant acquis
 event.birth.action.declare.form.section.documents.field.proofOfAssignResponsibility.label.fileName,This is the label for the file name,Proof of assigned responsibility,Preuve de responsabilité assignée
 event.birth.action.declare.form.section.documents.field.proofOfBirth.label,This is the label for the field,Proof of birth,Notification de naissance
@@ -857,19 +857,19 @@ event.birth.action.declare.form.section.mother.field.reason.label,This is the la
 event.birth.action.declare.form.section.person.field.address.label,This is the label for the field,Place of residence,Lieu de résidence habituel
 event.birth.action.declare.form.section.person.field.addressHelper.label,This is the label for the field,Place of residence,Adresse du domicile
 event.birth.action.declare.form.section.person.field.age.checkbox.label,This is the label for the field,Exact date of birth unknown,Date de naissance exacte inconnue
-event.birth.action.declare.form.section.person.field.age.postfix,This is the postfix for age field,years,years
+event.birth.action.declare.form.section.person.field.age.postfix,This is the postfix for age field,years,ans
 event.birth.action.declare.form.section.person.field.brn.label,This is the label for the field,Birth Registration no.,Numéro d'enregistrement de naissance
 event.birth.action.declare.form.section.person.field.dob.error,This is the error message for invalid date,Must be a valid birth date,Doit être une date de naissance valide
 event.birth.action.declare.form.section.person.field.dob.label,This is the label for the field,Date of birth,Date de naissance
 event.birth.action.declare.form.section.person.field.educationalAttainment.label,This is the label for the field,Level of education,Niveau d'éducation
 event.birth.action.declare.form.section.person.field.idType.label,This is the label for the field,Form of ID,Type d'identification
-event.birth.action.declare.form.section.person.field.maritalStatus.label,This is the label for the field,Marital Status,Marital Status
+event.birth.action.declare.form.section.person.field.maritalStatus.label,This is the label for the field,Marital Status,État matrimonial
 event.birth.action.declare.form.section.person.field.nationality.label,This is the label for the field,Nationality,Nationalité
 event.birth.action.declare.form.section.person.field.nid.label,This is the label for the field,National ID no.,Numéro d'identification national
 event.birth.action.declare.form.section.person.field.occupation.label,This is the label for the field,Occupation,Profession
 event.birth.action.declare.form.section.person.field.passport.label,This is the label for the field,Passport no.,Numéro de passeport
 event.birth.action.declare.form.section.spouse.field.name.label,This is the label for the field,Spouse's name,Nom du conjoint
-event.birth.action.declare.label,This is shown as the action name anywhere the user can trigger the action from,Declare,Declare
+event.birth.action.declare.label,This is shown as the action name anywhere the user can trigger the action from,Declare,Déclarer
 event.birth.action.delete.label,Label for delete button in dropdown menu,Delete,Supprimer
 event.birth.action.edit.declare.copy,Description for `Declare with edits` in edit action menu,You are about to redeclare this birth event with your edits. This will permanently update the declaration.,Vous êtes sur le point de redéclarer cet événement avec vos modifications. Cela mettra à jour définitivement la déclaration.
 event.birth.action.edit.declare.copy,Description for `Declare with edits` in edit action menu,You are about to redeclare this birth event with your edits. This will permanently update the declaration.,Vous êtes sur le point de redéclarer cet événement avec vos modifications. Cela mettra à jour définitivement la déclaration.
@@ -1443,8 +1443,8 @@ form.section.informant.title,Form section title for informants details,Informant
 form.section.information.birth.bullet1,Form information for birth,I am going to help you make a declaration of birth.,Je vais vous aider à faire une déclaration de naissance.
 form.section.information.birth.bullet2,Form information for birth,As the legal Informant it is important that all the information provided by you is accurate.,"En tant qu'informateur légal, il est important que toutes les informations que vous fournissez soient exactes."
 form.section.information.birth.bullet3,,Once the declaration is processed you will receive an email to tell you when to visit the office to collect the certificate - Take your ID with you.,"Une fois la déclaration traitée, vous recevrez un courriel vous indiquant quand vous rendre au bureau pour retirer le certificat - Munissez-vous d'une pièce d'identité."
-form.section.information.birth.bullet3.sms,Form information for birth,Once the declaration is processed you will receive an SMS to tell you when to visit the office to collect the certificate - Take your ID with you.,Once the declaration is processed you will receive an SMS to tell you when to visit the office to collect the certificate - Take your ID with you.
-form.section.information.birth.bullet4,Form information for birth,"Make sure you collect the certificate. A birth certificate is critical for this child, especially to make their life easy later on. It will help to access health services, school examinations and government benefits.",Attendez un SMS vous indiquant quand vous devez vous rendre au bureau pour retirer le certificat - Prenez votre carte d'identité avec vous.
+form.section.information.birth.bullet3.sms,Form information for birth,Once the declaration is processed you will receive an SMS to tell you when to visit the office to collect the certificate - Take your ID with you.,"Une fois la déclaration traitée, vous recevrez un SMS vous indiquant quand venir au bureau retirer le certificat. Apportez votre pièce d’identité."
+form.section.information.birth.bullet4,Form information for birth,"Make sure you collect the certificate. A birth certificate is critical for this child, especially to make their life easy later on. It will help to access health services, school examinations and government benefits.","Pensez à retirer le certificat. L'acte de naissance est essentiel pour cet enfant. Il lui permettra d'accéder aux services de santé, aux examens scolaires et aux aides publiques."
 form.section.information.birth.bulletList.label,Label for the birth information bullet list,Birth Information,Birth Information
 form.section.information.death.bullet1,,I am going to help you make a declaration of death.,Je vais vous aider à faire une déclaration de décès.
 form.section.information.death.bullet2,,As the legal Informant it is important that all the information provided by you is accurate.,"En tant qu'informateur légal, il est important que toutes les informations que vous fournissez soient exactes."
@@ -1746,7 +1746,7 @@ print.certificate.noLabel,, ,
 print.certificate.noPayment,The title for no payment section,No payment required,Aucun paiement requis
 print.certificate.onlineOnly,Print certificate online only message,Print certificate is an online only action. Please go online to print the certificate,L'impression du certificat est une action en ligne uniquement. Veuillez vous connecter pour imprimer le certificat.
 print.certificate.payment,The title for payment section,Collect payment,Le paiement est requis
-print.certificate.paymentAmount,The label for payment amount subsection,৳ {paymentAmount},৳ {paymentAmount}
+print.certificate.paymentAmount,The label for payment amount subsection,St {paymentAmount},St {paymentAmount}
 print.certificate.paymentInstruction,Description for payment section,"Please collect the payment, print the receipt and hand it over to the payee.","Veuillez encaisser le paiement, imprimer le reçu et le remettre au bénéficiaire."
 print.certificate.paymentMethod,The label for payment method select,Payment method,Mode de paiement
 print.certificate.printReceipt,The label for print receipt button,Print receipt,Imprimer le reçu
@@ -1917,7 +1917,7 @@ register.selectInformant.newMarriageRegistration,The title that appears for new 
 register.selectInformant.parents,The description that appears when selecting the parent as informant,Mother & Father,Mère et père
 register.selectVitalEvent.backToReviewButton,,Back to review,Retour à l'examen
 register.selectVitalEvent.errorMessage,Error Message to show when no event is being selected,Please select the type of event,Veuillez sélectionner le type d'événement
-register.selectVitalEvent.registerNewEventHeader,The section heading on the page,What type of event do you want to declare?,What type of event do you want to declare?
+register.selectVitalEvent.registerNewEventHeader,The section heading on the page,What type of event do you want to declare?,Quel type d’événement voulez-vous déclarer ?
 register.selectVitalEvent.registerNewEventHeading,The section heading on the page,Event type,Quel type d'événement voulez-vous déclarer ?
 register.selectVitalEvent.registerNewEventTitle,The title that appears on the select vital event page,New declaration,Nouvelle déclaration
 rejectModal.archive,The label for archive button of reject modal,Archive,Archiver
@@ -2357,3 +2357,52 @@ reloadmodal.button.loginAgain,Label of log in again button after version update,
 settings.changeAvatar.avatarProcessingError,Avatar processing error message,There was an error processing the image. Please try again.,Une erreur s'est produite lors du traitement de l'image. Veuillez réessayer.
 v2.suspense.offline.description,Message shown when a screen cannot load because the user is offline and the data has not been cached locally,"This content has not been downloaded yet, so it cannot be shown offline. It will load automatically once you are back online.",Ce contenu n’a pas encore été téléchargé et ne peut donc pas être affiché hors ligne. Il se chargera automatiquement une fois que vous serez de nouveau en ligne.
 v2.suspense.offline.title,Title shown on a loading screen when the user is offline,No connection,Pas de connexion
+event.birth.fallbackTitle,,No name provided,Aucun nom fourni
+event.birth.action.Read.label,,Read,Lire
+event.birth.action.detect-duplicate.label,,Detect duplicate,Détecter un doublon
+event.birth.action.declare.form.section.informant.field.notifyingOfficialName.label,,Notifying Official,Agent notificateur
+informant.verified.status,,Identity status,Statut de l'identité
+mother.verified.status,,Identity status,Statut de l'identité
+father.verified.status,,Identity status,Statut de l'identité
+event.birth.action.declare.form.section.informant.field.qr.label,,Identity status,Statut de l'identité
+event.birth.action.declare.form.section.mother.field.qr.label,,Identity status,Statut de l'identité
+event.birth.action.declare.form.section.father.field.qr.label,,Identity status,Statut de l'identité
+verified.status.text,,"{value, select, authenticated {ID Authenticated} verified {ID Verified} failed {Unverified ID} pending {Pending verification} other {Invalid value}}","{value, select, authenticated {Identité authentifiée} verified {Identité vérifiée} failed {Identité non vérifiée} pending {Vérification en attente} other {Valeur non valide}}"
+verified.status.description,,"{value, select, authenticated {This identity has been successfully authenticated with the Solmara National ID System. To make edits, please remove the authentication first.} verified {This identity data has been successfully verified with the Solmara National ID System. Please note that their identity has not been authenticated using the individual's biometrics. To make edits, please remove the verification first.} pending {Identity pending verification with the Solmara National ID System} failed {The identity data does not match an entry in the Solmara National ID System} other {Invalid value}}","{value, select, authenticated {Cette identité a été authentifiée par le système national d’identification de Solmara. Pour la modifier, retirez d’abord l’authentification.} verified {Ces données d’identité ont été vérifiées par le système national d’identification de Solmara. L’identité n’a pas été authentifiée par la biométrie. Pour la modifier, retirez d’abord la vérification.} pending {Vérification en attente auprès du système national d’identification de Solmara} failed {Les données d’identité ne correspondent à aucune entrée du système national d’identification de Solmara} other {Valeur non valide}}"
+form.fetch-loader.label,,Fetching the person's data from E-Signet,Récupération des données de la personne depuis E-Signet
+verify.label,,Authenticate with National ID system,S'authentifier avec le système national d'identification
+error.invalidNationalId,,The national ID can only be numeric and must be 10 digits long,Le numéro national d'identité doit comporter exactement 10 chiffres
+error.invalidPassport,,The passport can only be numeric,Le passeport ne peut contenir que des chiffres
+event.birth.action.declare.form.section.person.dob.afterChild,,Birth date must be before child's birth date,La date de naissance doit précéder celle de l'enfant
+event.birth.action.declare.form.section.informant.field.contactPointHelper.label,,Point of contact,Point de contact
+event.birth.action.declare.form.section.child.field.nid.label,,National ID,Numéro national d'identité
+event.birth.action.declare.form.section.child.field.reason.label,,Reason for delayed registration,Motif de l'enregistrement tardif
+event.birth.action.declare.form.section.mother.field.detailsNotAvailable.label,,Mother's details unavailable,Informations sur la mère non disponibles
+event.birth.action.declare.form.section.mother.dob.afterChild,,Birth date must be 18 years before child's birth date,La mère doit être née au moins 18 ans avant l'enfant
+event.birth.action.declare.form.section.father.field.detailsNotAvailable.label,,Father's details unavailable,Informations sur le père non disponibles
+form.field.label.proofOfBirth.fileName,,Proof of birth,Preuve de naissance
+event.birth.action.declare.form.section.documents.field.proofOfInformant.label,,Proof of informant's ID,Preuve d'identité de l'informateur
+event.birth.action.declare.form.section.documents.field.proofOfAssignResponsibility.label,,Proof of assigned responsibility,Preuve de la responsabilité confiée
+event.birth.action.declare.form.section.documents.field.acquiredChildCourtDocument.label,,Acquired child court document,Décision de justice concernant l'enfant
+event.birth.action.declare.notify.copy,,You are about to formally notify the relevant Registration Office that a new birth event has occurred. Please confirm that the information provided is accurate before proceeding.,Vous êtes sur le point de notifier officiellement une naissance au bureau d'état civil compétent. Vérifiez que les informations fournies sont exactes avant de continuer.
+event.birth.action.declare.declare.copy,,"You are about to formally declare this birth event. Once declared, the record will enter the verification and approval process.","Vous êtes sur le point de déclarer officiellement cette naissance. Une fois déclaré, le dossier passera à la vérification et à l'approbation."
+event.birth.action.approve.audit-history-label,,Approved,Approuvé
+event.birth.action.provincial-registrar-feedback.supportingCopy,,Your feedback will be recorded and shared with relevant officers to guide further action on this declaration.,Votre avis sera enregistré et transmis aux agents concernés pour la suite de cette déclaration.
+event.birth.action.registrar-feedback.audit-history-label,,Escalation feedback,Avis sur l'escalade
+event.birth.flag.approval-required-for-late-registration,,Approval required for late registration,Approbation requise pour enregistrement tardif
+event.birth.flag.validated,,Validated,Validé
+event.birth.flag.sealed,,Sealed,Scellé
+form.field.label.searchBRN,,Search BRN,Rechercher un numéro d'acte de naissance
+form.field.label.searchBRN.indicators.clearModal.title,,Clear BRN?,Effacer le numéro ?
+form.field.label.searchBRN.indicators.clearModal.description,,This will remove the BRN.,Le numéro d'acte de naissance sera supprimé.
+form.field.label.searchBRN.indicators.ok,,BRN found,Acte de naissance trouvé
+form.field.label.brn,,Birth registration no.,N° d'acte de naissance
+unit.minutes,,Minutes,Minutes
+unit.hours,,Hours,Heures
+unit.days,,Days,Jours
+unit.weeks,,Weeks,Semaines
+unit.months,,Months,Mois
+unit.years,,Years,Années
+form.field.label.searchBRN.invalid,Error message for invalid value,Must be a birth registration number such as BR-XS-0202-2026-000668,"Doit être un numéro d'acte de naissance, par exemple BR-XS-0202-2026-000668"
+event.marriage.label,,Marriage,Mariage
+event.nameChange.label,,Name Change,Changement de nom
