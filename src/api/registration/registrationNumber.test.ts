@@ -39,7 +39,10 @@ vi.mock('../../analytics/postgres', () => ({
   }
 }))
 
-import { districtDigits, generateRegistrationNumber } from './registrationNumber'
+import {
+  districtDigits,
+  generateRegistrationNumber
+} from './registrationNumber'
 
 describe('district part of a registration number', () => {
   it.each([

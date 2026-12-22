@@ -20,7 +20,7 @@ actions.notify,Notify action label,Notify,Notifier
 actions.read,Action label for reading a record from the workqueue,Review,Reviser
 advancedSearch.accordion.hide,Label for hide button when accordion is closed,Hide,Cacher
 advancedSearch.accordion.show,Label for show button when accordion is closed,Show,Voir
-advancedSearch.form.childDetails,The title of Child details accordion,Child details,information de l'enfant
+advancedSearch.form.childDetails,The title of Child details accordion,Child details,Informations sur l'enfant
 advancedSearch.form.dateOfRegistration,Label for input date of registration,Date of registration,Date d'enregistrement
 advancedSearch.form.deceasedDetails,The title of Deceased details accordion,Deceased details,information du défunt
 advancedSearch.form.eventDetails,The title of event details accordion,Event details,Détails de l'évènement
@@ -1166,7 +1166,7 @@ flags.builtin.incomplete.label,Label for flag,Incomplete,Incomplet
 flags.builtin.pending-certification.label,Label for flag,Pending certification,En attente de certification
 flags.builtin.potential-duplicate.label,Label for flag,Potential duplicate,Doublon potentiel
 flags.builtin.rejected.label,Label for flag,Rejected,Rejeté
-form.birth.child.title,Form section title for Child,Child's details,information de l'enfant
+form.birth.child.title,Form section title for Child,Child's details,Informations sur l'enfant
 form.customField.label.numberOfDependants,,No. of dependants,Nombre de personnes à charge
 form.customField.label.reasonForLateRegistrationBirth,,Reason for delayed registration,Raison du retard d'inscription
 form.customField.label.reasonForLateRegistrationDeath,,Reason for late registration,Raison de l'inscription tardive
@@ -1175,7 +1175,7 @@ form.field.helpertext.nid,Helper text for nid input field,The National ID can on
 form.field.hideLabel,Button to hide section,Hide,Cacher
 form.field.label.NID,,NID,NID
 form.field.label.No,Label for form field radio option No,No,Non
-form.field.label.Yes,Label for form field radio option Yes,Yes,Ouio
+form.field.label.Yes,Label for form field radio option Yes,Yes,Oui
 form.field.label.acquiredChildCourtDocument.fileName,This is the label for the file name,Acquired child court document,Document judiciaire relatif à l'enfant acquis
 form.field.label.addFile,,Upload,Télécharger
 form.field.label.addressLine2,,Area / Ward / Mouja / Village,Zone / Quartier / Mouja / Village
@@ -1500,7 +1500,7 @@ integrations.activate.status,Label for activate client,Client activated,Client a
 integrations.activatetext,This will activate the client,This will activate the client,Cela va activer le client
 integrations.active,Label for active integration,Active,Actif
 integrations.birth,Label for birth,Birth,Naissance
-integrations.childDetails,Label for child details,Child's details,information de l'enfant
+integrations.childDetails,Label for child details,Child's details,Informations sur l'enfant
 integrations.childDetailsNoPII,Label for child details no PII,Childs Details (No PII),information  de l'enfant (pas de PII)
 integrations.client.type,Label for type of client,Type,Type
 integrations.clientDetails,Label for the client details menu item and dialog title,Client details,Détails du client
