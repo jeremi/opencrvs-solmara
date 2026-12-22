@@ -93,7 +93,7 @@ When confirming registration synchronously, the response must include a registra
 
 ```typescript
 return h
-  .response({ registrationNumber: generateRegistrationNumber() })
+  .response({ registrationNumber: await generateRegistrationNumber(event, token) })
   .code(200)
 ```
 
@@ -107,7 +107,7 @@ const event = await client.event.actions.register.accept.mutate({
   transactionId: uuidv4(),
   eventId,
   actionId,
-  registrationNumber: generateRegistrationNumber()
+  registrationNumber: await generateRegistrationNumber(event, token)
 })
 ```
 

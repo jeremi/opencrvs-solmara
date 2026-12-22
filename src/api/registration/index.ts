@@ -73,7 +73,7 @@ export async function onRegisterHandler(
   // Return HTTP 200 with a registration number to immediately accept the registration action.
   // This is the default implementation that automatically generates and assigns a registration number.
 
-  const registrationNumber = generateRegistrationNumber()
+  const registrationNumber = await generateRegistrationNumber(event, token)
 
   await sendInformantNotification({ event, token, registrationNumber })
 
@@ -123,7 +123,7 @@ export async function onRegisterHandler(
 //     transactionId: uuidv4(),
 //     eventId,
 //     actionId,
-//     registrationNumber: generateRegistrationNumber()
+//     registrationNumber: await generateRegistrationNumber(event, token)
 //   })
 
 //   return event
@@ -161,16 +161,14 @@ export async function onMosipBirthRegisterHandler(
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
-  const registrationNumber = generateRegistrationNumber()
+  const registrationNumber = await generateRegistrationNumber(event, token)
 
   if (!shouldForwardBirthRegistrationToMosip(declaration)) {
     logger.info(
       'Birth registration will not be forwarded to MOSIP based on custom logic.'
     )
     await sendInformantNotification({ event, token, registrationNumber })
-    return h
-      .response({ registrationNumber: generateRegistrationNumber() })
-      .code(200)
+    return h.response({ registrationNumber }).code(200)
   }
 
   try {
@@ -231,13 +229,11 @@ export async function onMosipDeathRegisterHandler(
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
-  const registrationNumber = generateRegistrationNumber()
+  const registrationNumber = await generateRegistrationNumber(event, token)
 
   if (!shouldForwardDeathRegistrationToMosip(declaration)) {
     await sendInformantNotification({ event, token, registrationNumber })
-    return h
-      .response({ registrationNumber: generateRegistrationNumber() })
-      .code(200)
+    return h.response({ registrationNumber }).code(200)
   }
 
   try {

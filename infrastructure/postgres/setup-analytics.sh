@@ -117,6 +117,13 @@ CREATE TABLE IF NOT EXISTS analytics.location_statistics (
   UNIQUE (reference_id, year)
 );
 
+-- Last registration number issued in each series, such as BR-XS-0202-2026.
+-- This is a record and cannot be derived again. Keep it when clearing analytics.
+CREATE TABLE IF NOT EXISTS analytics.registration_series (
+  series text PRIMARY KEY,
+  last int NOT NULL
+);
+
 GRANT USAGE ON SCHEMA analytics TO "$ANALYTICS_POSTGRES_USER";
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA analytics TO "$ANALYTICS_POSTGRES_USER";

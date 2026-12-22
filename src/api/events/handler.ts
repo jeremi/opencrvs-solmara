@@ -332,9 +332,11 @@ export async function onMarriageRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  return h
-    .response({ registrationNumber: generateRegistrationNumber() })
-    .code(200)
+  const registrationNumber = await generateRegistrationNumber(
+    request.payload,
+    request.auth.artifacts.token as string
+  )
+  return h.response({ registrationNumber }).code(200)
 }
 
 export async function onDivorceRegisterHandler(
@@ -353,9 +355,11 @@ export async function onDivorceRegisterHandler(
 
   // MARRIAGE DISSOLVED — Return a new registration number for the divorce event
 
-  return h
-    .response({ registrationNumber: generateRegistrationNumber() })
-    .code(200)
+  const registrationNumber = await generateRegistrationNumber(
+    request.payload,
+    request.auth.artifacts.token as string
+  )
+  return h.response({ registrationNumber }).code(200)
 }
 
 type dissolveMarriageResult =
@@ -476,9 +480,11 @@ export async function onAdoptionRegisterHandler(
     return h.response({ reason: sealResult.reason }).code(400)
   }
 
-  return h
-    .response({ registrationNumber: generateRegistrationNumber() })
-    .code(200)
+  const registrationNumber = await generateRegistrationNumber(
+    request.payload,
+    request.auth.artifacts.token as string
+  )
+  return h.response({ registrationNumber }).code(200)
 }
 
 // BIRTH SEALED — Return a new registration number for the adoption event
@@ -581,7 +587,9 @@ export async function onNameChangeRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  return h
-    .response({ registrationNumber: generateRegistrationNumber() })
-    .code(200)
+  const registrationNumber = await generateRegistrationNumber(
+    request.payload,
+    request.auth.artifacts.token as string
+  )
+  return h.response({ registrationNumber }).code(200)
 }
