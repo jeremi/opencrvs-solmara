@@ -32,6 +32,7 @@ import {
   getIdentityFields
 } from '@countryconfig/events/utils'
 import { dobBeforeChildDobValidator } from '@countryconfig/events/birth/validators'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const requireFatherDetails = or(
   field('father.detailsNotAvailable').isFalsy(),
@@ -210,7 +211,7 @@ export const father = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

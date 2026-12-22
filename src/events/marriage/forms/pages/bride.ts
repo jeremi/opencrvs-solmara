@@ -26,6 +26,7 @@ import {
   getIdentityFields,
   getNestedFieldValidators
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const bride = defineFormPage({
   id: 'bride',
@@ -107,7 +108,7 @@ export const bride = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

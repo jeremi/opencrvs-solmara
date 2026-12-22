@@ -5,7 +5,6 @@ import fetch from 'node-fetch'
 import { getToken, getTokenForSystemClient } from './auth'
 import { GATEWAY_HOST } from './constants'
 import { expand } from 'regex-to-strings'
-import { convertToMSISDN } from '@countryconfig/utils'
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import { MutationCreateOrUpdateUserArgs } from './gateway'
@@ -77,7 +76,6 @@ export async function getAgentRoles(token: string): Promise<GQLSystemRole[]> {
 export async function createUser(
   token: string,
   primaryOfficeId: string,
-  countryAlpha3: string,
   phoneNumberRegex: string,
   overrides: Record<string, string>
 ) {
@@ -87,7 +85,6 @@ export async function createUser(
 
   const phoneNumberExpander = expand(phoneNumberRegex)
   const generatedPhoneNumber = phoneNumberExpander.getIterator().next().value
-  countryAlpha3 = countryAlpha3.toUpperCase() === 'FAR' ? 'ZMB' : countryAlpha3
 
   const user: Partial<MutationCreateOrUpdateUserArgs['user']> = {
     name: [
@@ -107,7 +104,7 @@ export async function createUser(
     ],
     username:
       firstName.toLocaleLowerCase() + '.' + familyName.toLocaleLowerCase(),
-    mobile: convertToMSISDN(generatedPhoneNumber, countryAlpha3),
+    mobile: generatedPhoneNumber,
     email: faker.internet.email({ provider: 'example.com' }),
     primaryOffice: primaryOfficeId,
     ...overrides
@@ -352,7 +349,6 @@ export async function createSystemClient(
 export async function createUsers(
   token: string,
   location: Location,
-  countryCode: string,
   phoneNumberRegex: string,
   config: Config
 ) {
@@ -451,7 +447,7 @@ export async function createUsers(
     const randomFieldAgentRole =
       FIELD_AGENT_ROLES[Math.floor(Math.random() * FIELD_AGENT_ROLES.length)]
     fieldAgents.push(
-      await createUser(token, randomOffice.id, countryCode, phoneNumberRegex, {
+      await createUser(token, randomOffice.id, phoneNumberRegex, {
         systemRole: 'FIELD_AGENT',
         role: randomFieldAgentRole
       })
@@ -481,7 +477,7 @@ export async function createUsers(
         Math.floor(Math.random() * REGISTRATION_AGENT_ROLES.length)
       ]
     registrationAgents.push(
-      await createUser(token, randomOffice.id, countryCode, phoneNumberRegex, {
+      await createUser(token, randomOffice.id, phoneNumberRegex, {
         systemRole: 'REGISTRATION_AGENT',
         role: randomRegistrationAgentRole
       })
@@ -497,7 +493,7 @@ export async function createUsers(
         Math.floor(Math.random() * LOCAL_REGISTRAR_ROLES.length)
       ]
     registrars.push(
-      await createUser(token, randomOffice.id, countryCode, phoneNumberRegex, {
+      await createUser(token, randomOffice.id, phoneNumberRegex, {
         systemRole: 'LOCAL_REGISTRAR',
         role: randomLocalRegRole
       })

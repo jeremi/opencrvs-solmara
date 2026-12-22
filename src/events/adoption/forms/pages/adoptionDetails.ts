@@ -20,7 +20,7 @@ import {
   never,
   user
 } from '@opencrvs/toolkit/events'
-import { farajalandNameConfig } from '@countryconfig/events/birth/validators'
+import { fullNameConfig } from '@countryconfig/events/birth/validators'
 import {
   birthRecordValue,
   defaultStreetAddressConfiguration,
@@ -29,6 +29,7 @@ import {
   getNestedFieldValidators,
   protectedBirthRecordNotice
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const adoptionDetails = defineFormPage({
   id: 'adoptionDetails',
@@ -136,7 +137,7 @@ export const adoptionDetails = defineFormPage({
       id: 'adoptee.name',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       hideLabel: true,
       label: {
         defaultMessage: "Child's name",
@@ -201,7 +202,7 @@ export const adoptionDetails = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },
@@ -258,7 +259,7 @@ export const adoptionDetails = defineFormPage({
       id: 'adoption.judgeName',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       label: {
         defaultMessage: "Court judge's name",
         description: 'This is the label for the field',

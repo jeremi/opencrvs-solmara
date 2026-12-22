@@ -10,10 +10,11 @@
  */
 import { defineLoginConfig } from '@opencrvs/toolkit/application-config'
 import { applicationConfig } from '@countryconfig/api/application/application-config'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export default defineLoginConfig({
   // Country code in uppercase ALPHA-3 format
-  COUNTRY: 'FAR',
+  COUNTRY: COUNTRY_CODE,
   LANGUAGES: ['en', 'fr'],
   LOGIN_BACKGROUND: { backgroundColor: '36304E' },
   USER_NOTIFICATION_DELIVERY_METHOD:

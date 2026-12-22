@@ -8,6 +8,7 @@
  *
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
+import { COUNTRY_CODE } from '@countryconfig/country'
 interface BirthNotification {
   child: {
     firstName: string
@@ -313,7 +314,7 @@ export function birthNotification({
                     coding: [
                       {
                         system: 'urn:iso:std:iso:3166',
-                        code: 'FAR'
+                        code: COUNTRY_CODE
                       }
                     ]
                   }
@@ -408,7 +409,7 @@ export function birthNotification({
                     coding: [
                       {
                         system: 'urn:iso:std:iso:3166',
-                        code: 'FAR'
+                        code: COUNTRY_CODE
                       }
                     ]
                   }

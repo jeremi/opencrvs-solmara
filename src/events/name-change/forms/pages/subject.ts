@@ -20,7 +20,7 @@ import {
   TranslationConfig
 } from '@opencrvs/toolkit/events'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   passportValidator
 } from '@countryconfig/events/birth/validators'
 import {
@@ -29,6 +29,7 @@ import {
   enableUnlessProvidedByBirthRecord,
   protectedBirthRecordNotice
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const IdType = {
   NATIONAL_ID: 'NATIONAL_ID',
@@ -81,7 +82,7 @@ export const subject = defineFormPage({
         description: 'This is the label for the field',
         id: 'event.name-change.action.declare.form.section.subject.field.nationality.label'
       },
-      defaultValue: 'FAR'
+      defaultValue: COUNTRY_CODE
     },
     {
       id: 'subject.brnSearch',
@@ -145,7 +146,7 @@ export const subject = defineFormPage({
       conditionals: [
         {
           type: ConditionalType.SHOW,
-          conditional: field('subject.nationality').isEqualTo('FAR')
+          conditional: field('subject.nationality').isEqualTo(COUNTRY_CODE)
         },
         {
           type: ConditionalType.DISPLAY_ON_REVIEW,
@@ -168,7 +169,7 @@ export const subject = defineFormPage({
       conditionals: [
         {
           type: ConditionalType.SHOW,
-          conditional: field('subject.nationality').isEqualTo('FAR')
+          conditional: field('subject.nationality').isEqualTo(COUNTRY_CODE)
         },
         {
           type: ConditionalType.ENABLE,
@@ -235,7 +236,7 @@ export const subject = defineFormPage({
       id: 'subject.nameAtBirth',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       hideLabel: true,
       label: {
         defaultMessage: "Subject's name at birth",

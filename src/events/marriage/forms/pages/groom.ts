@@ -25,6 +25,7 @@ import {
   defaultStreetAddressConfiguration,
   getIdentityFields
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const groom = defineFormPage({
   id: 'groom',
@@ -105,7 +106,7 @@ export const groom = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

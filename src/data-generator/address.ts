@@ -1,9 +1,10 @@
 import { faker } from '@faker-js/faker'
 import { Location } from './location'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export function createAddressInput(location: Location, type: string) {
   return {
-    country: 'FAR',
+    country: COUNTRY_CODE,
     state: location.partOf.split('/')[1],
     district: location.id,
     city: faker.location.city(),

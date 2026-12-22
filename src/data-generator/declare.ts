@@ -36,6 +36,7 @@ import {
   attendant,
   causeOfDeathMethod
 } from './options'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const HOME_BIRTH_WEIGHT = 0.2
 const HOME_DEATH_WEIGHT = 0.2
@@ -109,11 +110,10 @@ export async function sendBirthNotification(
         district: district.id,
         state: district.partOf.split('/')[1],
         postalCode: faker.location.zipCode(),
-        country: 'FAR'
+        country: COUNTRY_CODE
       }
     ],
-    phoneNumber:
-      '+2607' + faker.number.bigInt({ min: 10000000, max: 99999999 }),
+    phoneNumber: '+2867' + faker.number.bigInt({ min: 1000000, max: 9999999 }),
     email: faker.internet.email({
       firstName: motherFirstName,
       lastName: lastName
@@ -174,7 +174,7 @@ function createBirthDeclarationData(
   const isLateRegistration = differenceInDays(new Date(), birthDate) > 365
 
   const mother: PersonInput = {
-    nationality: ['FAR'],
+    nationality: [COUNTRY_CODE],
     occupation: 'Bookkeeper',
     educationalAttainment: education.primaryIsced_1,
     dateOfMarriage: sub(birthDate, { years: 2 }).toISOString().split('T')[0],
@@ -207,7 +207,7 @@ function createBirthDeclarationData(
       informantType: informant.mother,
       otherInformantType: '',
       contactPhoneNumber:
-        '+2607' + faker.number.bigInt({ min: 10000000, max: 99999999 }),
+        '+2867' + faker.number.bigInt({ min: 1000000, max: 9999999 }),
       contactEmail: faker.internet.email({
         firstName: motherFirstName,
         lastName: familyName
@@ -267,7 +267,7 @@ function createBirthDeclarationData(
       Math.random() < HOME_BIRTH_WEIGHT
         ? {
             address: {
-              country: 'FAR',
+              country: COUNTRY_CODE,
               state: location.partOf.replace('Location/', ''),
               district: location.id,
               city: faker.location.city(),
@@ -376,7 +376,7 @@ export async function createDeathDeclaration(
     registration: {
       informantType: 'SPOUSE',
       contactPhoneNumber:
-        '+2607' + faker.number.bigInt({ min: 10000000, max: 99999999 }),
+        '+2867' + faker.number.bigInt({ min: 1000000, max: 9999999 }),
       contactEmail: faker.internet.email({
         firstName: spouseFirstName,
         lastName: familyName
@@ -415,7 +415,7 @@ export async function createDeathDeclaration(
           type: identity.socialSecurityNumber
         }
       ],
-      nationality: ['FAR'],
+      nationality: [COUNTRY_CODE],
       name: [
         {
           use: 'en',
@@ -442,7 +442,7 @@ export async function createDeathDeclaration(
             address: {
               type: address.primaryAddress,
               line: ['', '', '', '', '', ''],
-              country: 'FAR',
+              country: COUNTRY_CODE,
               state: location.partOf.replace('Location/', ''),
               district: location.id
             },
@@ -456,7 +456,7 @@ export async function createDeathDeclaration(
         .toISOString()
         .split('T')[0],
       occupation: 'consultant',
-      nationality: ['FAR'],
+      nationality: [COUNTRY_CODE],
       identifier: [
         {
           id: faker.number

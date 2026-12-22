@@ -15,7 +15,7 @@ import {
   FieldConfig,
   FieldType
 } from '@opencrvs/toolkit/events'
-import { farajalandNameConfig, nationalIdValidator } from '../../validators'
+import { fullNameConfig, nationalIdValidator } from '../../validators'
 
 const otherIdType = {
   PASSPORT: 'PASSPORT',
@@ -271,7 +271,7 @@ export const printCertificateCollectorOther: FieldConfig[] = [
     id: 'collector.OTHER.name',
     type: FieldType.NAME,
     required: true,
-    configuration: farajalandNameConfig,
+    configuration: fullNameConfig,
     hideLabel: true,
     label: {
       defaultMessage: "Collector's name",

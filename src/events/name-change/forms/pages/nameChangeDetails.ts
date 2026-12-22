@@ -18,7 +18,7 @@ import {
   PageTypes
 } from '@opencrvs/toolkit/events'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   MAX_NAME_LENGTH
 } from '@countryconfig/events/birth/validators'
 import { emptyMessage } from '@countryconfig/events/utils'
@@ -76,7 +76,7 @@ export const nameChangeDetails = defineFormPage({
       id: 'nameChange.judgeName',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       label: {
         defaultMessage: "Court judge's name",
         description: 'This is the label for the field',

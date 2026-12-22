@@ -233,7 +233,7 @@ export const CORRECTION_FORM = defineActionForm({
           configuration: {
             min: 0,
             prefix: {
-              defaultMessage: '$',
+              defaultMessage: 'St',
               description: 'Prefix for the amount field',
               id: 'event.marriage.action.correction.fees.amount.prefix'
             }

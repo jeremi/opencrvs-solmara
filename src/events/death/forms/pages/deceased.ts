@@ -32,10 +32,11 @@ import {
   getIdTypeOptions
 } from '@countryconfig/events/utils'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   nationalIdValidator,
   passportValidator
 } from '@countryconfig/events/birth/validators'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const GenderTypes = {
   MALE: 'male',
@@ -75,7 +76,7 @@ export const deceased = defineFormPage({
         description: 'This is the label for the field',
         id: `v2.event.death.action.declare.form.section.person.field.nationality.label`
       },
-      defaultValue: 'FAR'
+      defaultValue: COUNTRY_CODE
     },
     {
       id: `deceased.brn.search`,
@@ -138,7 +139,7 @@ export const deceased = defineFormPage({
       conditionals: [
         {
           type: ConditionalType.SHOW,
-          conditional: field('deceased.nationality').isEqualTo('FAR')
+          conditional: field('deceased.nationality').isEqualTo(COUNTRY_CODE)
         },
         {
           type: ConditionalType.DISPLAY_ON_REVIEW,
@@ -172,7 +173,7 @@ export const deceased = defineFormPage({
                 .getByPath(['data', 'firstResult'])
                 .isFalsy()
             ),
-            field('deceased.nationality').isEqualTo('FAR')
+            field('deceased.nationality').isEqualTo(COUNTRY_CODE)
           )
         },
         {
@@ -206,7 +207,7 @@ export const deceased = defineFormPage({
           type: ConditionalType.SHOW,
           conditional: and(
             field('deceased.idType').isEqualTo(IdType.NATIONAL_ID),
-            field('deceased.nationality').isEqualTo('FAR')
+            field('deceased.nationality').isEqualTo(COUNTRY_CODE)
           )
         }
       ],
@@ -244,7 +245,7 @@ export const deceased = defineFormPage({
     {
       id: 'deceased.name',
       type: FieldType.NAME,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       required: true,
       hideLabel: true,
       label: {
@@ -400,7 +401,7 @@ export const deceased = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

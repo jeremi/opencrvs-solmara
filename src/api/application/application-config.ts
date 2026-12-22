@@ -1,13 +1,14 @@
 import { countryLogo } from '@countryconfig/api/application/country-logo'
 import { defineApplicationConfig } from '@opencrvs/toolkit/application-config'
+import { COUNTRY_NAME, PHONE_NUMBER_PATTERN } from '@countryconfig/country'
 
 export const applicationConfig = defineApplicationConfig({
-  APPLICATION_NAME: 'Farajaland CRS',
+  APPLICATION_NAME: `${COUNTRY_NAME} CRS`,
   COUNTRY_LOGO: countryLogo,
-  SYSTEM_IANA_TIMEZONE: 'Asia/Dhaka', // Default timezone for the country. Basis for date and time calculations during searches.
+  SYSTEM_IANA_TIMEZONE: 'Etc/GMT-5', // UTC+05:00, written with the sign reversed. Default timezone for the country. Basis for date and time calculations during searches.
   CURRENCY: {
     languagesAndCountry: ['en-US'],
-    isoCode: 'USD'
+    isoCode: 'XSL'
   },
   ADMIN_STRUCTURE: [
     {
@@ -27,16 +28,16 @@ export const applicationConfig = defineApplicationConfig({
       }
     },
     {
-      id: 'village',
+      id: 'commune',
       label: {
-        id: 'field.address.village.label',
-        defaultMessage: 'Village',
-        description: 'Label for village in address'
+        id: 'field.address.commune.label',
+        defaultMessage: 'Commune',
+        description: 'Label for commune in address'
       }
     }
   ],
-  PHONE_NUMBER_PATTERN: '^0(7|9)[0-9]{8}$',
-  USER_NOTIFICATION_DELIVERY_METHOD: 'email', // or 'sms', or '' ... You can use 'sms' for WhatsApp
+  PHONE_NUMBER_PATTERN,
+  USER_NOTIFICATION_DELIVERY_METHOD: 'sms', // or 'email', or '' ... You can use 'sms' for WhatsApp
   INFORMANT_NOTIFICATION_DELIVERY_METHOD: 'email', // or 'sms', or '' ... You can use 'sms' for WhatsApp
   SEARCH_DEFAULT_CRITERIA: 'TRACKING_ID'
   /*

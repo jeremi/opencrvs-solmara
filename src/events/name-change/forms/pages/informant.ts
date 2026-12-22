@@ -20,6 +20,7 @@ import {
   TranslationConfig
 } from '@opencrvs/toolkit/events'
 import { createSelectOptions, emptyMessage } from '@countryconfig/events/utils'
+import { PHONE_NUMBER_PATTERN } from '@countryconfig/country'
 
 export const InformantType = {
   SUBJECT: 'SUBJECT',
@@ -43,8 +44,6 @@ const nameChangeInformantTypeOptions = createSelectOptions(
   InformantType,
   informantMessageDescriptors
 )
-
-const PHONE_NUMBER_REGEX = '^0(7|9)[0-9]{8}$'
 
 export const informant = defineFormPage({
   id: 'informant',
@@ -101,14 +100,13 @@ export const informant = defineFormPage({
       validation: [
         {
           message: {
-            defaultMessage:
-              'Must be a valid 10 digit number that starts with 0(7|9)',
+            defaultMessage: 'Must be a mobile number such as +28672041836',
             description:
-              'The error message that appears on phone numbers where the first two characters must be 07 or 09, and length must be 10',
+              'The error message that appears when a phone number is not a Solmara mobile number',
             id: 'event.name-change.action.declare.form.section.informant.field.phoneNo.error'
           },
           validator: or(
-            field('informant.phoneNo').matches(PHONE_NUMBER_REGEX),
+            field('informant.phoneNo').matches(PHONE_NUMBER_PATTERN),
             field('informant.phoneNo').isFalsy()
           )
         }

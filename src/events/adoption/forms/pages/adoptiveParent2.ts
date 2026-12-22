@@ -27,6 +27,7 @@ import {
   getNestedFieldValidators
 } from '@countryconfig/events/utils'
 import { NumberOfAdoptiveParents } from './informant'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const adoptiveParent2 = defineFormPage({
   id: 'adoptiveParent2',
@@ -95,7 +96,7 @@ export const adoptiveParent2 = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

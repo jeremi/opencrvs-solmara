@@ -9,7 +9,7 @@
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
 
-// Seeded by default in farajaland's employee data (data-seeding/employees).
-export const NATIONAL_SYSTEM_ADMIN_USERNAME = 'j.campbell'
+// Seeded by default in Solmara's employee data (data-seeding/employees).
+export const NATIONAL_SYSTEM_ADMIN_USERNAME = 'e.mork'
 export const NATIONAL_SYSTEM_ADMIN_PASSWORD = 'test'
 export const DEFAULT_TOKEN_EXPIRY_SECONDS = 600

@@ -28,6 +28,7 @@ import {
   DEATH_REGISTRATION_TARGET_DAYS,
   createSelectOptions
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const MannerDeathType = {
   MANNER_NATURAL: 'MANNER_NATURAL',
@@ -275,7 +276,7 @@ export const eventDetails = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },
@@ -323,7 +324,7 @@ export const eventDetails = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

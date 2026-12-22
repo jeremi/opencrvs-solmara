@@ -66,9 +66,9 @@ import { join } from 'path'
 
 // The script is required to log in with a demo system admin
 // This prevents the script from being used in production, as there are no users with a "demo" scope there
-const LOCAL_SYS_ADMIN_USERNAME = 'e.mayuka'
+const LOCAL_SYS_ADMIN_USERNAME = 'c.ostrevan'
 const LOCAL_SYS_ADMIN_PASSWORD = 'test'
-const REGISTRAR_USERNAME = 'k.mweene'
+const REGISTRAR_USERNAME = 'o.aldaven'
 const REGISTRAR_PASSWORD = 'test'
 
 export const VERIFICATION_CODE = '000000'
@@ -237,7 +237,6 @@ async function main() {
       const users = await createUsers(
         localSYSAdminToken,
         administrativeArea,
-        countryAlpha3,
         config.config.PHONE_NUMBER_PATTERN,
         {
           fieldAgents: FIELD_AGENTS,

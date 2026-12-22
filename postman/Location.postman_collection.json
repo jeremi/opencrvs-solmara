@@ -239,7 +239,7 @@
 					}
 				],
 				"url": {
-					"raw": "{{gateway}}/location?name=Ibombo&type=ADMIN_STRUCTURE",
+					"raw": "{{gateway}}/location?name=Marindi&type=ADMIN_STRUCTURE",
 					"host": [
 						"{{gateway}}"
 					],
@@ -249,7 +249,7 @@
 					"query": [
 						{
 							"key": "name",
-							"value": "Ibombo"
+							"value": "Marindi"
 						},
 						{
 							"key": "type",

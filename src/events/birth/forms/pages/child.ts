@@ -32,7 +32,8 @@ import {
   defaultStreetAddressConfiguration,
   getNestedFieldValidators
 } from '@countryconfig/events/utils'
-import { farajalandNameConfig } from '@countryconfig/events/birth/validators'
+import { fullNameConfig } from '@countryconfig/events/birth/validators'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const GenderTypes = {
   MALE: 'male',
@@ -212,7 +213,7 @@ export const child = defineFormPage({
       id: 'child.name',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       hideLabel: true,
       label: {
         defaultMessage: "Child's name",
@@ -393,7 +394,7 @@ export const child = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },
@@ -440,7 +441,7 @@ export const child = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

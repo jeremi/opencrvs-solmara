@@ -1,5 +1,6 @@
 import { EventIndex, NameFieldValue } from '@opencrvs/toolkit/events'
 import type { BirthCredentialData } from './birth-credential-definition'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const BIRTH_ISSUER_DID = 'did:web:issuer.opencrvs.dev'
 
@@ -27,11 +28,11 @@ export const birthCredentialTemplate = (event: EventIndex) => {
       birthdate: dateOfEvent,
 
       place_of_birth: {
-        name: 'Chamakubi Health Post, Ibombo, Central',
-        country: 'FAR'
+        name: 'Marindi District Hospital, Marindi, Tolara',
+        country: COUNTRY_CODE
       },
 
-      nationalities: ['FAR'],
+      nationalities: [COUNTRY_CODE],
 
       sex: childGender,
 
@@ -41,14 +42,14 @@ export const birthCredentialTemplate = (event: EventIndex) => {
           middle_name: motherName?.middlename,
           family_name: motherName?.surname,
           identifier: event.declaration['mother.nid'] as string | undefined,
-          nationalities: ['FAR']
+          nationalities: [COUNTRY_CODE]
         },
         {
           given_name: fatherName?.firstname,
           middle_name: fatherName?.middlename,
           family_name: fatherName?.surname,
           identifier: event.declaration['father.nid'] as string | undefined,
-          nationalities: ['FAR']
+          nationalities: [COUNTRY_CODE]
         }
       ]
     } satisfies BirthCredentialData,

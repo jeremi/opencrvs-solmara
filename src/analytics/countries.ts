@@ -1,4 +1,7 @@
+import { COUNTRY_CODE, COUNTRY_NAME } from '@countryconfig/country'
+
 export const COUNTRY_NAMES_BY_CODE: Record<string, string> = {
+  [COUNTRY_CODE]: COUNTRY_NAME,
   ABW: 'Aruba',
   AFG: 'Afghanistan',
   AGO: 'Angola',
@@ -71,7 +74,6 @@ export const COUNTRY_NAMES_BY_CODE: Record<string, string> = {
   ESP: 'Spain',
   EST: 'Estonia',
   ETH: 'Ethiopia',
-  FAR: 'Farajaland',
   FIN: 'Finland',
   FJI: 'Fiji',
   FLK: 'Falkland Islands (Malvinas)',

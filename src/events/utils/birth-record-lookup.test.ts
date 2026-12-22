@@ -16,6 +16,7 @@ import {
 } from '@opencrvs/toolkit/events'
 import { adoptionDetails } from '../adoption/forms/pages/adoptionDetails'
 import { subject } from '../name-change/forms/pages/subject'
+import { COUNTRY_CODE } from '../../country'
 
 /**
  * The SEARCH field value as the client stores it after a successful lookup.
@@ -82,7 +83,7 @@ const cases = [
     noticeId: 'subject.protectedNotice',
     prefilledIds: ['subject.nameAtBirth', 'subject.dob', 'subject.nid'],
     baseValues: {
-      'subject.nationality': 'FAR',
+      'subject.nationality': COUNTRY_CODE,
       'subject.idType': 'NATIONAL_ID'
     }
   }

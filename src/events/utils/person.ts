@@ -25,11 +25,12 @@ import {
 import { createSelectOptions } from '../utils'
 import { connectToMOSIPIdReader, getMOSIPIntegrationFields } from '../mosip'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   nationalIdValidator,
   passportValidator
 } from '../birth/validators'
 import { not } from '@opencrvs/toolkit/conditionals'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const IdType = {
   NATIONAL_ID: 'NATIONAL_ID',
@@ -68,7 +69,7 @@ export const getIdTypeOptions = (prefix: string) =>
       conditionals: [
         {
           type: ConditionalType.SHOW,
-          conditional: field(`${prefix}.nationality`).isEqualTo('FAR')
+          conditional: field(`${prefix}.nationality`).isEqualTo(COUNTRY_CODE)
         }
       ]
     },
@@ -151,7 +152,7 @@ export const getIdentityFields = ({
             conditional: idFieldsShowConditional
           }
         ],
-        defaultValue: 'FAR',
+        defaultValue: COUNTRY_CODE,
         parent
       },
       {
@@ -199,7 +200,7 @@ export const getIdentityFields = ({
             type: ConditionalType.SHOW,
             conditional: and(
               idFieldsShowConditional,
-              field(`${prefix}.nationality`).isEqualTo('FAR'),
+              field(`${prefix}.nationality`).isEqualTo(COUNTRY_CODE),
               or(
                 field(`${prefix}.idType`).isEqualTo(IdType.NATIONAL_ID),
                 field(`${prefix}.idType`).isEqualTo(IdType.PASSPORT)
@@ -212,7 +213,7 @@ export const getIdentityFields = ({
             type: ConditionalType.SHOW,
             conditional: and(
               idFieldsShowConditional,
-              field(`${prefix}.nationality`).isEqualTo('FAR'),
+              field(`${prefix}.nationality`).isEqualTo(COUNTRY_CODE),
               field(`${prefix}.idType`).isEqualTo(IdType.NATIONAL_ID)
             )
           }
@@ -234,7 +235,7 @@ export const getIdentityFields = ({
             type: ConditionalType.SHOW,
             conditional: and(
               field(`${prefix}.idType`).isEqualTo(IdType.NATIONAL_ID),
-              field(`${prefix}.nationality`).isEqualTo('FAR'),
+              field(`${prefix}.nationality`).isEqualTo(COUNTRY_CODE),
               idFieldsShowConditional
             )
           }
@@ -298,7 +299,7 @@ export const getIdentityFields = ({
     connectToMOSIPIdReader(
       {
         id: `${prefix}.name`,
-        configuration: farajalandNameConfig,
+        configuration: fullNameConfig,
         type: FieldType.NAME,
         required: true,
         hideLabel: true,

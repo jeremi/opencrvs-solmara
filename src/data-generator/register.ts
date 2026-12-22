@@ -18,6 +18,7 @@ import { GATEWAY_HOST } from './constants'
 import { MARK_AS_REGISTERED_QUERY, MARK_DEATH_AS_REGISTERED } from './queries'
 import { fetchDeathRegistration, fetchRegistration } from './declare'
 import { attendant, birth, maritalStatus } from './options'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 // Hospital notifications have a limited set of data in them
 // This part amends the missing fields if needed
@@ -71,7 +72,7 @@ export function createBirthRegistrationDetailsForNotification(
     informant: {
       ...registrationInput.informant,
       occupation: 'Farmer',
-      nationality: ['FAR']
+      nationality: [COUNTRY_CODE]
     },
     father: {
       ...registrationInput.father,

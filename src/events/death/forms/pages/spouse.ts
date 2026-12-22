@@ -22,7 +22,7 @@ import {
 } from '@opencrvs/toolkit/events'
 import { not } from '@opencrvs/toolkit/conditionals'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   invalidNameValidator,
   nationalIdValidator
 } from '@countryconfig/events/birth/validators'
@@ -43,6 +43,7 @@ import {
   connectToMOSIPVerificationStatus,
   getMOSIPIntegrationFields
 } from '@countryconfig/events/mosip'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const requireSpouseDetails = or(
   field('spouse.detailsNotAvailable').isFalsy(),
@@ -138,7 +139,7 @@ export const spouse = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

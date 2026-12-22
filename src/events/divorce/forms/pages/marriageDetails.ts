@@ -27,6 +27,7 @@ import {
   getNestedFieldValidators,
   mrnSearchConfig
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const marriageDetails = defineFormPage({
   id: 'marriageDetails',
@@ -145,7 +146,7 @@ export const marriageDetails = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

@@ -18,7 +18,7 @@ import {
   ImageMimeType
 } from '@opencrvs/toolkit/events'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   nationalIdValidator
 } from '@countryconfig/events/birth/validators'
 
@@ -282,7 +282,7 @@ export const printCertificateCollectorOther: FieldConfig[] = [
     id: 'collector.OTHER.name',
     type: FieldType.NAME,
     required: true,
-    configuration: farajalandNameConfig,
+    configuration: fullNameConfig,
     hideLabel: true,
     label: {
       defaultMessage: "Collector's name",

@@ -10,6 +10,7 @@
  */
 import { bool, cleanEnv, makeValidator, port, str, url } from 'envalid'
 import { z } from 'zod'
+import { COUNTRY_CODE } from './country'
 
 /**
  * A UUID, or an empty string when the variable is not set. Events accepts only
@@ -99,7 +100,7 @@ export const env = cleanEnv(process.env, {
     desc: "When true, usage telemetry received from the events service is forwarded to the OpenCRVS status service."
   }),
   COUNTRY_CODE: str({
-    default: "FAR",
+    default: COUNTRY_CODE,
     desc: "ISO-style country code of this instance, reported with telemetry."
   }),
   ORGANISATION: str({

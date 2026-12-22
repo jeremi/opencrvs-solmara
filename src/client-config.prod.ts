@@ -10,10 +10,11 @@
  */
 import { defineClientConfig } from '@opencrvs/toolkit/application-config'
 import { env } from './environment'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export default defineClientConfig({
   // Country code in uppercase ALPHA-3 format
-  COUNTRY: 'FAR',
+  COUNTRY: COUNTRY_CODE,
   LANGUAGES: ['en', 'fr'],
   REGISTER_BACKGROUND: { backgroundColor: '36304E' },
   DASHBOARDS: [

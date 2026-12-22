@@ -10,6 +10,7 @@
  */
 import { and, or, field } from '@opencrvs/toolkit/events'
 import { defineFormConditional, not } from '@opencrvs/toolkit/conditionals'
+import { NATIONAL_ID_PATTERN } from '@countryconfig/country'
 
 export const MAX_NAME_LENGTH = 32
 
@@ -39,7 +40,7 @@ export const nationalIdValidator = (fieldId: string) => ({
     properties: {
       [fieldId]: {
         type: 'string',
-        pattern: '^[0-9]{10}$',
+        pattern: NATIONAL_ID_PATTERN,
         description: 'Must be numeric and 10 digits long.'
       }
     }
@@ -64,7 +65,7 @@ export const passportValidator = (fieldId: string) => ({
   })
 })
 
-export const farajalandNameConfig = {
+export const fullNameConfig = {
   name: {
     firstname: { required: true },
     surname: { required: true }

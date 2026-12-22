@@ -18,7 +18,7 @@ import {
   never
 } from '@opencrvs/toolkit/events'
 import { emptyMessage } from '@countryconfig/events/utils'
-import { farajalandNameConfig, invalidNameValidator } from '../../validators'
+import { fullNameConfig, invalidNameValidator } from '../../validators'
 
 export const witness = defineFormPage({
   id: 'witness',
@@ -54,7 +54,7 @@ export const witness = defineFormPage({
       id: 'witness1.name',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       hideLabel: true,
       label: {
         defaultMessage: "Witness 1's name",
@@ -110,7 +110,7 @@ export const witness = defineFormPage({
       id: 'witness2.name',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       hideLabel: true,
       label: {
         defaultMessage: "Witness 2's name",

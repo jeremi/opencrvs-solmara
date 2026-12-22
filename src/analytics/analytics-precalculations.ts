@@ -1,6 +1,7 @@
 import { differenceInDays } from 'date-fns'
 import { ActionDocument, AddressFieldValue } from '@opencrvs/toolkit/events'
 import { COUNTRY_NAMES_BY_CODE } from './countries'
+import { COUNTRY_NAME } from '@countryconfig/country'
 
 function getCountryPlaceOfBirthResolved(
   declaration: ActionDocument['declaration']
@@ -15,12 +16,12 @@ function getCountryPlaceOfBirthResolved(
   const maybeAddress = AddressFieldValue.safeParse(placeOfBirth)
 
   if (!maybeAddress.success) {
-    return 'Farajaland'
+    return COUNTRY_NAME
   }
 
   const country = maybeAddress.data.country
 
-  return COUNTRY_NAMES_BY_CODE[country] || 'Farajaland'
+  return COUNTRY_NAMES_BY_CODE[country] || COUNTRY_NAME
 }
 
 export function precalculateBirthEvent(

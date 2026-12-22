@@ -27,6 +27,7 @@ import {
   getNestedFieldValidators
 } from '@countryconfig/events/utils'
 import { InformantType } from './informant'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 export const parent = defineFormPage({
   id: 'parent',
@@ -90,7 +91,7 @@ export const parent = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },

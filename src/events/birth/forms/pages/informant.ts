@@ -23,7 +23,7 @@ import {
 } from '@opencrvs/toolkit/events'
 import { not } from '@opencrvs/toolkit/conditionals'
 import {
-  farajalandNameConfig,
+  fullNameConfig,
   invalidNameValidator,
   dobBeforeChildDobValidator
 } from '@countryconfig/events/birth/validators'
@@ -35,6 +35,7 @@ import {
   emptyMessage,
   getIdentityFields
 } from '@countryconfig/events/utils'
+import { COUNTRY_CODE, PHONE_NUMBER_PATTERN } from '@countryconfig/country'
 
 export const InformantType = {
   MOTHER: 'MOTHER',
@@ -47,7 +48,6 @@ export const InformantType = {
 } as const
 export type InformantTypeKey = keyof typeof InformantType
 
-const PHONE_NUMBER_REGEX = '^0(7|9)[0-9]{8}$'
 const informantMessageDescriptors = {
   MOTHER: {
     defaultMessage: 'Mother',
@@ -145,7 +145,7 @@ export const informant = defineFormPage({
       id: 'informant.notifyingOfficialName',
       type: FieldType.NAME,
       required: true,
-      configuration: farajalandNameConfig,
+      configuration: fullNameConfig,
       hideLabel: true,
       label: {
         defaultMessage: 'Notifying Official',
@@ -282,7 +282,7 @@ export const informant = defineFormPage({
         )
       ],
       defaultValue: {
-        country: 'FAR',
+        country: COUNTRY_CODE,
         addressType: AddressType.DOMESTIC,
         administrativeArea: user('administrativeAreaId')
       },
@@ -327,14 +327,13 @@ export const informant = defineFormPage({
       validation: [
         {
           message: {
-            defaultMessage:
-              'Must be a valid 10 digit number that starts with 0(7|9)',
+            defaultMessage: 'Must be a mobile number such as +28672041836',
             description:
-              'The error message that appears on phone numbers where the first two characters must be 07 or 09, and length must be 10',
+              'The error message that appears when a phone number is not a Solmara mobile number',
             id: 'event.birth.action.declare.form.section.informant.field.phoneNo.error'
           },
           validator: or(
-            field('informant.phoneNo').matches(PHONE_NUMBER_REGEX),
+            field('informant.phoneNo').matches(PHONE_NUMBER_PATTERN),
             field('informant.phoneNo').isFalsy()
           )
         }
