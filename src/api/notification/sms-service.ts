@@ -63,6 +63,7 @@ export async function sendSMS(
     console.log(
       `Sending SMS to ${recipient} with body: ${JSON.stringify(message)}`
     )
+    return
   }
 
   const body = JSON.stringify({
