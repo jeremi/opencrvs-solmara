@@ -8,8 +8,13 @@
  *
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
+import { describe, expect, it } from 'vitest'
+import { defineRoles } from '@opencrvs/toolkit/roles'
+import { eventConfigs } from '../../events'
+import { roles } from './roles'
 
-// Seeded by default in Solmara's employee data (data-seeding/employees).
-export const NATIONAL_SYSTEM_ADMIN_USERNAME = 'e.mork'
-export const NATIONAL_SYSTEM_ADMIN_PASSWORD = 'test'
-export const DEFAULT_TOKEN_EXPIRY_SECONDS = 600
+describe('staff roles', () => {
+  it('pass the checks that core makes before it starts', () => {
+    expect(() => defineRoles(roles, eventConfigs)).not.toThrow()
+  })
+})

@@ -1,4 +1,9 @@
-import { vi, describe, it, expect, beforeEach } from 'vitest'
+import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
+
+// Core's requests carry no token; country config uses its own system client.
+vi.mock('../core-api-token', () => ({
+  getCoreApiToken: vi.fn().mockResolvedValue('mock-token')
+}))
 
 vi.mock('node-fetch', () => {
   return {
@@ -38,6 +43,7 @@ vi.mock('nodemailer', () => {
 })
 
 import { createServer } from '../../index'
+import { coreKey } from '../../tests/core-request'
 
 import { informantNotificationTestData } from './testData'
 
@@ -47,22 +53,27 @@ describe('Informant notification - Email', () => {
   beforeEach(async () => {
     vi.resetModules()
     sendMailMock.mockClear()
+    // Serve the test key as auth's key list before the server starts.
+    vi.spyOn(global, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify(coreKey.jwks))
+    )
     server = await createServer()
+  })
+
+  afterEach(() => {
+    vi.mocked(global.fetch).mockRestore()
   })
 
   informantNotificationTestData.forEach(
     ({ eventType, actionType, eventDocument }) =>
       it(`${eventType} - ${actionType}`, async () => {
-        await server.server.inject({
-          method: 'POST',
-          url: `/trigger/events/${eventType}/actions/${actionType}`,
-          payload: eventDocument,
-          auth: {
-            strategy: 'jwt',
-            credentials: {},
-            artifacts: { token: 'mock-token' }
-          }
-        })
+        await server.server.inject(
+          coreKey.request(
+            'POST',
+            `/trigger/events/${eventType}/actions/${actionType}`,
+            eventDocument
+          )
+        )
 
         expect(sendMailMock).toHaveBeenCalledTimes(1)
         expect(sendMailMock.mock.calls[0][0]).toMatchSnapshot()

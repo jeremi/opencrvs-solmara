@@ -1,4 +1,4 @@
-import { vi, describe, it, expect, beforeEach } from 'vitest'
+import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest'
 
 vi.mock(import('./constant'), async (importOriginal) => {
   const actual = await importOriginal()
@@ -34,28 +34,28 @@ vi.mock('node-fetch', () => {
 import fetch from 'node-fetch'
 import { userNotificationTestData } from './testData'
 import { createServer } from '../../index'
+import { coreKey } from '../../tests/core-request'
 
 describe('User notification - sms', () => {
   let server: any
 
   beforeEach(async () => {
     ;(fetch as any).mockClear()
+    // Serve the test key as auth's key list before the server starts.
+    vi.spyOn(global, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify(coreKey.jwks))
+    )
     server = await createServer()
+  })
+
+  afterEach(() => {
+    vi.mocked(global.fetch).mockRestore()
   })
 
   userNotificationTestData.forEach(({ event, payload }) =>
     it(event, async () => {
       await server.server
-        .inject({
-          method: 'POST',
-          url: `/trigger/user/${event}`,
-          payload,
-          auth: {
-            strategy: 'jwt',
-            credentials: {},
-            artifacts: { token: 'mock-token' }
-          }
-        })
+        .inject(coreKey.request('POST', `/trigger/user/${event}`, payload))
         .catch(() => {})
       expect((fetch as any).mock.calls[1][1].body).toMatchSnapshot()
     })

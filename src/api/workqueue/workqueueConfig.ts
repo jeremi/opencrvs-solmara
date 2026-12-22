@@ -81,13 +81,13 @@ export const Workqueues = defineWorkqueues([
     },
     query: {
       flags: {
-        anyOf: [InherentFlags.INCOMPLETE],
         noneOf: [InherentFlags.REJECTED]
       },
       updatedAtLocation: {
         type: 'within',
         location: user('administrativeAreaId')
-      }
+      },
+      status: { type: 'exact', term: EventStatus.enum.NOTIFIED }
     },
     action: { type: ActionType.READ },
     emptyMessage: {

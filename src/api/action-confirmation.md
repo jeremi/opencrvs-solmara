@@ -20,17 +20,17 @@ For implementation examples, see [src/api/registration/index.ts](./registration/
 When a user initiates an action, an HTTP `POST` request is sent to the Country Configuration API at:
 
 ```
-/events/{event}/actions/{action}
+/trigger/events/{event}/actions/{action}
 ```
 
-By default, an interceptor is configured for all event actions, returning an `HTTP 200` response. This is defined in [src/index.ts#L575](../../src/index.ts#L575).
+By default, a catch-all route is configured for all event actions, returning an `HTTP 200` response. Look for the `/trigger/events/{event}/actions/{action}` route in [src/index.ts](../../src/index.ts).
 
 To add a custom action confirmation handler, you can define a route as follows:
 
 ```typescript
 server.route({
   method: 'POST',
-  path: `/events/my-event-name/actions/${ActionType.ARCHIVE}`,
+  path: `/trigger/events/my-event-name/actions/${ActionType.ARCHIVE}`,
   handler: // handler function,
   options: {
     tags: ['api', 'events'],

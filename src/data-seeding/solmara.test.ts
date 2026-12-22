@@ -17,7 +17,6 @@ import {
   PHONE_NUMBER_PATTERN
 } from '../country'
 import { roles } from './roles/roles'
-import { NATIONAL_SYSTEM_ADMIN_USERNAME } from '../api/events/constants'
 import { readCSVToJSON } from '../utils'
 
 const SOURCE = join(__dirname)
@@ -88,11 +87,8 @@ describe('Solmara seed data', async () => {
     expect(duplicates(users.map(({ email }) => email))).toEqual([])
   })
 
-  it('has the administrator that sealing a record signs in as', () => {
-    expect(
-      users.find(({ username }) => username === NATIONAL_SYSTEM_ADMIN_USERNAME)
-        ?.role
-    ).toBe('NATIONAL_SYSTEM_ADMIN')
+  it('has a national administrator, who makes integrations and invites staff', () => {
+    expect(users.map(({ role }) => role)).toContain('NATIONAL_SYSTEM_ADMIN')
   })
 
   it('has statistics for all provinces and districts that add up', () => {

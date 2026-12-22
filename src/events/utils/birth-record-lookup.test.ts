@@ -89,6 +89,13 @@ const cases = [
   }
 ]
 
+/** The lookups read only the form, so no event is needed. */
+const noEvent = {
+  eventDocument: null,
+  user: { sub: 'user-id', scope: [], userType: 'user' as const },
+  leafAdminStructureLocationIds: []
+}
+
 function getField(fields: FieldConfig[], id: string) {
   const found = fields.find((f) => f.id === id)
   if (!found) {
@@ -109,11 +116,21 @@ describe.each(cases)(
         }
 
         for (const id of prefilledIds) {
-          expect(isFieldEnabled(getField(fields, id), form as never, {})).toBe(
-            false
-          )
+          expect(
+            isFieldEnabled(
+              getField(fields, id),
+              { declaration: form as never },
+              noEvent
+            )
+          ).toBe(false)
         }
-        expect(isFieldVisible(getField(fields, noticeId), form, {})).toBe(false)
+        expect(
+          isFieldVisible(
+            getField(fields, noticeId),
+            { declaration: form as never },
+            noEvent
+          )
+        ).toBe(false)
       }
     )
 
@@ -121,22 +138,42 @@ describe.each(cases)(
       const form = { ...baseValues, [searchFieldId]: lookupResult({}) }
 
       for (const id of prefilledIds) {
-        expect(isFieldEnabled(getField(fields, id), form as never, {})).toBe(
-          true
-        )
+        expect(
+          isFieldEnabled(
+            getField(fields, id),
+            { declaration: form as never },
+            noEvent
+          )
+        ).toBe(true)
       }
-      expect(isFieldVisible(getField(fields, noticeId), form, {})).toBe(true)
+      expect(
+        isFieldVisible(
+          getField(fields, noticeId),
+          { declaration: form as never },
+          noEvent
+        )
+      ).toBe(true)
     })
 
     test('keeps fields editable and hides the notice before any lookup', () => {
       const form = { ...baseValues }
 
       for (const id of prefilledIds) {
-        expect(isFieldEnabled(getField(fields, id), form as never, {})).toBe(
-          true
-        )
+        expect(
+          isFieldEnabled(
+            getField(fields, id),
+            { declaration: form as never },
+            noEvent
+          )
+        ).toBe(true)
       }
-      expect(isFieldVisible(getField(fields, noticeId), form, {})).toBe(false)
+      expect(
+        isFieldVisible(
+          getField(fields, noticeId),
+          { declaration: form as never },
+          noEvent
+        )
+      ).toBe(false)
     })
   }
 )

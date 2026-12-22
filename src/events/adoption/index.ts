@@ -30,7 +30,6 @@ import { advancedSearchAdoption } from './advancedSearch'
 
 export const adoptionEvent = defineConfig({
   id: Event.Adoption,
-  declaration: ADOPTION_DECLARATION_FORM,
   label: {
     defaultMessage: 'Adoption',
     description: 'This is what this event is referred as in the system',
@@ -153,6 +152,7 @@ export const adoptionEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.adoption.action.declare.label'
       },
+      declaration: ADOPTION_DECLARATION_FORM,
       review: ADOPTION_DECLARATION_REVIEW,
       flags: [
         {
@@ -165,24 +165,10 @@ export const adoptionEvent = defineConfig({
         }
       ],
       dialogCopy: {
-        notify: {
-          id: 'event.adoption.action.declare.notify.copy',
-          defaultMessage:
-            'You are about to formally notify the relevant Registration Office that a new adoption event has occurred. Please confirm that the information provided is accurate before proceeding.',
-          description: 'Confirmation text for the notify action'
-        },
-        declare: {
-          id: 'event.adoption.action.declare.declare.copy',
-          defaultMessage:
-            'You are about to formally declare this adoption event. Once declared, the record will enter the verification and approval process.',
-          description: 'Confirmation text for the declare action'
-        },
-        register: {
-          id: 'event.adoption.action.declare.register.copy',
-          defaultMessage:
-            '<strong>WARNING!</strong>: By clicking "Register", you confirm that you have reviewed the record alongside supporting documentation in the Record tab. The record will proceed to be <strong>legally registered</strong> via the outbox. Further amends after registration can only be made via a legal correction process.',
-          description: 'Confirmation text for the register action'
-        }
+        id: 'event.adoption.action.declare.declare.copy',
+        defaultMessage:
+          'You are about to formally declare this adoption event. Once declared, the record will enter the verification and approval process.',
+        description: 'Confirmation text for the declare action'
       }
     },
     {
@@ -193,7 +179,7 @@ export const adoptionEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.adoption.action.register.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         id: 'event.adoption.action.register.supportingCopy',
         description: 'Confirmation text for the register action',
         defaultMessage:
@@ -250,7 +236,7 @@ export const adoptionEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.adoption.custom.action.validate-declaration.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         defaultMessage:
           'Validating this declaration confirms it meets all requirements and is eligible for registration.',
         description:
@@ -298,7 +284,7 @@ export const adoptionEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.adoption.action.reject.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         id: 'rejectModal.description',
         defaultMessage:
           'Rejecting this declaration will return it to the submitter for updates. Please ensure a valid reason for rejection has been recorded.',
@@ -314,7 +300,7 @@ export const adoptionEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.adoption.action.archive.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         id: 'recordAudit.archive.confirmation.body',
         defaultMessage:
           'Archiving will remove this declaration from active processing while retaining it for record purposes. Archived declarations cannot be modified unless reinstated.',

@@ -19,6 +19,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/user-created',
       handler: makeNotificationHandler('user-created'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for user creation'
       }
@@ -28,6 +29,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/user-updated',
       handler: makeNotificationHandler('user-updated'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for user update'
       }
@@ -37,6 +39,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/username-reminder',
       handler: makeNotificationHandler('username-reminder'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for username reminder'
       }
@@ -46,6 +49,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/reset-password',
       handler: makeNotificationHandler('reset-password'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for password reset'
       }
@@ -55,6 +59,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/reset-password-by-admin',
       handler: makeNotificationHandler('reset-password-by-admin'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for admin password reset'
       }
@@ -64,6 +69,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/resend-invite',
       handler: makeNotificationHandler('resend-invite'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for resent user invite'
       }
@@ -73,6 +79,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/2fa',
       handler: makeNotificationHandler('2fa'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for two-factor authentication code'
       }
@@ -82,6 +89,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/all-user-notification',
       handler: makeNotificationHandler('all-user-notification'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles broadcast for all user '
       }
@@ -91,6 +99,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/change-phone-number',
       handler: makeNotificationHandler('change-phone-number'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles verification for phone number change'
       }
@@ -100,6 +109,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/change-email-address',
       handler: makeNotificationHandler('change-email-address'),
       options: {
+        auth: 'core',
         tags: ['api'],
         description: 'Handles verification for email address change'
       }
@@ -109,7 +119,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/password-reset-link',
       handler: makeNotificationHandler('password-reset-link'),
       options: {
-        auth: false,
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for password reset recovery link'
       }
@@ -119,7 +129,7 @@ export default function getUserNotificationRoutes(): ServerRoute<ReqRefDefaults>
       path: '/trigger/user/username-reminder-link',
       handler: makeNotificationHandler('username-reminder-link'),
       options: {
-        auth: false,
+        auth: 'core',
         tags: ['api'],
         description: 'Handles notification for username reminder recovery link'
       }

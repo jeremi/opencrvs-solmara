@@ -22,6 +22,7 @@ import { applicationConfig } from '../application/application-config'
 import { COUNTRY_LOGO_URL } from './constant'
 import { GATEWAY_URL } from '@countryconfig/constants'
 import { createClient } from '@opencrvs/toolkit/api'
+import { getCoreApiToken } from '../core-api-token'
 
 import { InformantType as BirthInformantType } from '@countryconfig/events/birth/forms/pages/informant'
 import { InformantTemplateType } from './sms-service'
@@ -190,17 +191,15 @@ async function getNotificationParams(
 
 export async function sendInformantNotification({
   event,
-  token,
   registrationNumber
 }: {
   event: EventDocument
-  token: string
   registrationNumber?: string
 }) {
   try {
     const notificationParams = await getNotificationParams(
       event,
-      token,
+      await getCoreApiToken(),
       registrationNumber
     )
 

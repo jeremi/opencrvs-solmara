@@ -10,6 +10,7 @@
  */
 import * as Hapi from '@hapi/hapi'
 import { generateRegistrationNumber } from './registrationNumber'
+import { getCoreApiToken } from '../core-api-token'
 import { createClient } from '@opencrvs/toolkit/api'
 import {
   aggregateActionDeclarations,
@@ -64,7 +65,7 @@ export async function onRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   const eventId = event.id
   const action = getPendingAction(event.actions)
@@ -75,7 +76,7 @@ export async function onRegisterHandler(
 
   const registrationNumber = await generateRegistrationNumber(event, token)
 
-  await sendInformantNotification({ event, token, registrationNumber })
+  await sendInformantNotification({ event, registrationNumber })
 
   return h.response({ registrationNumber }).code(200)
 
@@ -157,7 +158,7 @@ export async function onMosipBirthRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
@@ -167,7 +168,7 @@ export async function onMosipBirthRegisterHandler(
     logger.info(
       'Birth registration will not be forwarded to MOSIP based on custom logic.'
     )
-    await sendInformantNotification({ event, token, registrationNumber })
+    await sendInformantNotification({ event, registrationNumber })
     return h.response({ registrationNumber }).code(200)
   }
 
@@ -226,14 +227,14 @@ export async function onMosipDeathRegisterHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
   const registrationNumber = await generateRegistrationNumber(event, token)
 
   if (!shouldForwardDeathRegistrationToMosip(declaration)) {
-    await sendInformantNotification({ event, token, registrationNumber })
+    await sendInformantNotification({ event, registrationNumber })
     return h.response({ registrationNumber }).code(200)
   }
 

@@ -12,6 +12,9 @@ import { bool, cleanEnv, makeValidator, port, str, url } from 'envalid'
 import { z } from 'zod'
 import { COUNTRY_CODE } from './country'
 
+/** A UUID. Events rejects a client ID that is not a UUID. */
+const uuid = makeValidator<string>((value) => z.uuid().parse(value))
+
 /**
  * A UUID, or an empty string when the variable is not set. Events accepts only
  * a UUID as a seeded client id. This check stops the service at startup and
@@ -49,16 +52,10 @@ export const env = cleanEnv(process.env, {
     devDefault: 'http://localhost:2024',
     desc: 'URL for MOSIP interoperability API'
   }),
-  EVENTS_URL: url({ devDefault: 'http://localhost:5555/' }),
   MOSIP_INTEGRATION_CLIENT_ID: uuidOrEmpty({
     default: '',
     devDefault: '23953953-51aa-42ca-b443-2426a7d21c61',
-    desc: "OpenCRVS system client ID to seed for the MOSIP integration on startup. Must be a UUID and match the mosip-api's OPENCRVS_CLIENT_ID. Leave empty to have events generate credentials instead (NSA reveals them via the Integrations page)."
-  }),
-  MOSIP_INTEGRATION_CLIENT_SECRET: str({
-    default: '',
-    devDefault: '7ce63d9f-5014-4f68-a0e3-8f681d23d508',
-    desc: "OpenCRVS system client secret to seed for the MOSIP integration on startup. Must match the mosip-api's OPENCRVS_CLIENT_SECRET. Leave empty to have events generate the secret instead."
+    desc: "OpenCRVS system client ID of the MOSIP integration. Must be a UUID and match the mosip-api's OPENCRVS_CLIENT_ID. When it is empty, the integration is not declared."
   }),
   FORWARD_ACTIONS_TO: str({
     default: '',
@@ -97,18 +94,26 @@ export const env = cleanEnv(process.env, {
   }),
   TELEMETRY_ENABLED: bool({
     default: true,
-    desc: "When true, usage telemetry received from the events service is forwarded to the OpenCRVS status service."
+    desc: 'When true, usage telemetry received from the events service is forwarded to the OpenCRVS status service.'
   }),
   COUNTRY_CODE: str({
     default: COUNTRY_CODE,
-    desc: "ISO-style country code of this instance, reported with telemetry."
+    desc: 'ISO-style country code of this instance, reported with telemetry.'
   }),
   ORGANISATION: str({
-    default: "OpenCRVS",
-    desc: "Organisation running this instance, reported with telemetry. Empty by default."
+    default: 'OpenCRVS',
+    desc: 'Organisation running this instance, reported with telemetry. Empty by default.'
   }),
   ENVIRONMENT_NAME: str({
     default: 'development',
-    desc: "Environment name (e.g. \"production\", \"staging\") reported as the telemetry environment."
+    desc: 'Environment name (e.g. "production", "staging") reported as the telemetry environment.'
+  }),
+  COUNTRY_CONFIG_CLIENT_ID: uuid({
+    devDefault: '3c726498-2b2f-47ae-8e53-f6e406a0de13',
+    desc: "OpenCRVS system client ID that country config calls core with, e.g. to read locations after an action confirmation. Core's requests to country config carry no token. The opencrvs-services chart sets it."
+  }),
+  COUNTRY_CONFIG_CLIENT_SECRET: str({
+    devDefault: '0fe62f63-657a-40fb-a406-cec6657dc0cc',
+    desc: 'OpenCRVS system client secret for COUNTRY_CONFIG_CLIENT_ID. The opencrvs-services chart generates it.'
   })
 })

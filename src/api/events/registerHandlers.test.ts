@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({
   number: vi.fn(),
   register: vi.fn(),
-  dissolve: vi.fn()
+  dissolve: vi.fn(),
+  token: vi.fn()
 }))
 vi.mock('../registration/registrationNumber', () => ({
   generateRegistrationNumber: mocks.number
@@ -22,19 +23,17 @@ vi.mock('@opencrvs/toolkit/events', async (importOriginal) => ({
   aggregateActionDeclarations: (event: { declaration: object }) =>
     event.declaration
 }))
-vi.mock('./dissolution-service', () => ({
-  getMarriageDissolutionToken: async () => 'token'
-}))
-vi.mock('./sealing-service', () => ({
-  getAdoptionSealingToken: async () => 'token'
-}))
+vi.mock('../core-api-token', () => ({ getCoreApiToken: mocks.token }))
 
-import { onAdoptionRegisterHandler, onDivorceRegisterHandler } from './handler'
+import {
+  onAdoptionRegisterHandler,
+  onAnyActionHandler,
+  onDivorceRegisterHandler
+} from './handler'
 import { onMosipBirthRegisterHandler } from '../registration'
 
 const request = (declaration: object) =>
   ({
-    auth: { artifacts: { token: 'token' } },
     payload: { id: 'event-id', trackingId: 'ABC123', actions: [], declaration }
   }) as any
 const h = {
@@ -46,6 +45,27 @@ const h = {
 beforeEach(() => {
   Object.values(mocks).forEach((mock) => mock.mockReset())
   mocks.number.mockResolvedValue('BR-XS-0202-2026-000001')
+  mocks.token.mockResolvedValue('token')
+})
+
+describe('an action that needs nothing from core', () => {
+  it('is accepted when only the message to the informant fails', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined)
+    mocks.token.mockRejectedValue(new Error('auth is down'))
+    const response: any = await onAnyActionHandler(
+      {
+        payload: {
+          type: 'birth',
+          actions: [{ type: 'ARCHIVE', status: 'Requested' }],
+          declaration: {}
+        }
+      } as any,
+      h
+    )
+    expect(response.status).toBe(200)
+    expect(String(log.mock.calls[0][0])).toContain('auth is down')
+    log.mockRestore()
+  })
 })
 
 describe('birth registration through MOSIP', () => {
@@ -78,7 +98,9 @@ describe('divorce registration', () => {
   const divorce = request({
     'divorce.marriageRegistrationNumber': {
       data: { firstResult: { id: 'marriage-id' } }
-    }
+    },
+    'court.orderNumber': 41,
+    'documents.courtOrder': { path: 'events/event-id/order.pdf' }
   })
 
   it('leaves the marriage alone when no number can be issued', async () => {
@@ -92,12 +114,23 @@ describe('divorce registration', () => {
     expect(mocks.dissolve).toHaveBeenCalledOnce()
     expect(response.status).toBe(200)
   })
+
+  // Core refuses a file that is stored under another record
+  it('names the court order by its number, not by the file', async () => {
+    await onDivorceRegisterHandler(divorce, h)
+    expect(mocks.dissolve.mock.calls[0][0].annotation).toEqual({
+      reason: 'DIVORCE',
+      courtOrderReference: '41'
+    })
+  })
 })
 
 describe('adoption registration', () => {
   it('leaves the birth record open when no number can be issued', async () => {
     const adoption = request({
-      'adoptee.brn': { data: { firstResult: { id: 'birth-id' } } }
+      'adoptee.brn': { data: { firstResult: { id: 'birth-id' } } },
+      'adoption.courtOrderNumber': 'CO-42',
+      'documents.courtOrder': { path: 'events/event-id/order.pdf' }
     })
     mocks.number.mockRejectedValue(new Error('database is down'))
     await expect(onAdoptionRegisterHandler(adoption, h)).rejects.toThrow('down')
@@ -106,5 +139,9 @@ describe('adoption registration', () => {
     mocks.number.mockResolvedValue('AR-XS-0202-2026-000001')
     await onAdoptionRegisterHandler(adoption, h)
     expect(mocks.dissolve).toHaveBeenCalledOnce()
+    expect(mocks.dissolve.mock.calls[0][0].annotation).toEqual({
+      reason: 'ADOPTION',
+      courtOrderReference: 'CO-42'
+    })
   })
 })

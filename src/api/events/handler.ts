@@ -38,8 +38,7 @@ import { logger } from '@countryconfig/logger'
 import { generateRegistrationNumber } from '../registration/registrationNumber'
 import { createClient } from '@opencrvs/toolkit/api'
 import { Event } from '@countryconfig/events/utils'
-import { getMarriageDissolutionToken } from './dissolution-service'
-import { getAdoptionSealingToken } from './sealing-service'
+import { getCoreApiToken } from '../core-api-token'
 
 export function getEventsHandler(_: Hapi.Request, h: Hapi.ResponseToolkit) {
   return h.response(eventConfigs).code(200)
@@ -59,10 +58,9 @@ export async function onAnyActionHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
-  const token = request.auth.artifacts.token as string
   const event = request.payload
 
-  await sendInformantNotification({ event, token })
+  await sendInformantNotification({ event })
 
   return h.response().code(200)
 }
@@ -76,9 +74,9 @@ export async function onBirthActionHandler(
     return h.response({}).code(200)
   }
 
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
-  await sendInformantNotification({ event, token })
+  await sendInformantNotification({ event })
 
   const pendingAction = getPendingAction(event.actions)
   const declaration = deepMerge(
@@ -157,9 +155,9 @@ export async function onBirthCorrectionActionHandler(
     return h.response({}).code(200)
   }
 
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
-  await sendInformantNotification({ event, token })
+  await sendInformantNotification({ event })
   const pendingAction = getPendingAction(event.actions)
   const declaration = deepMerge(
     aggregateActionDeclarations(event),
@@ -282,9 +280,9 @@ export async function onDeathActionHandler(
     return h.response({}).code(200)
   }
 
-  const token = request.auth.artifacts.token as string
+  const token = await getCoreApiToken()
   const event = request.payload
-  await sendInformantNotification({ event, token })
+  await sendInformantNotification({ event })
 
   const pendingAction = getPendingAction(event.actions)
   const declaration = deepMerge(
@@ -335,7 +333,7 @@ export async function onMarriageRegisterHandler(
 ) {
   const registrationNumber = await generateRegistrationNumber(
     request.payload,
-    request.auth.artifacts.token as string
+    await getCoreApiToken()
   )
   return h.response({ registrationNumber }).code(200)
 }
@@ -351,7 +349,7 @@ export async function onDivorceRegisterHandler(
   // Take the number first: a dissolved marriage cannot be dissolved again on a retry
   const registrationNumber = await generateRegistrationNumber(
     event,
-    request.auth.artifacts.token as string
+    await getCoreApiToken()
   )
 
   const dissolveResult = await dissolveMarriageRecord(declaration, event)
@@ -380,20 +378,11 @@ async function dissolveMarriageRecord(
   declaration: ReturnType<typeof aggregateActionDeclarations>,
   divorceEvent: EventDocument
 ): Promise<dissolveMarriageResult> {
-  const dissolutionToken = await getMarriageDissolutionToken()
-
-  if (!dissolutionToken) {
-    return {
-      success: false,
-      reason: 'Unable to authenticate the dissolution service'
-    }
-  }
-
   const mrnField = declaration['divorce.marriageRegistrationNumber'] as
     | SearchFieldValue
     | undefined
   const url = new URL('events', GATEWAY_URL).toString()
-  const client = createClient(url, `Bearer ${dissolutionToken}`)
+  const client = createClient(url, `Bearer ${await getCoreApiToken()}`)
 
   const marriageRecord = await findMarriageRecordByMrn(mrnField, client)
 
@@ -421,7 +410,8 @@ async function dissolveMarriageRecord(
       customActionType: 'DISSOLVE_MARRIAGE',
       annotation: {
         reason: 'DIVORCE',
-        courtOrderReference: declaration['documents.courtOrder']
+        // The document stays with the divorce: core refuses another record's file
+        courtOrderReference: String(declaration['court.orderNumber'])
       }
     })
 
@@ -481,7 +471,7 @@ export async function onAdoptionRegisterHandler(
   // Take the number first: a sealed birth record cannot be sealed again on a retry
   const registrationNumber = await generateRegistrationNumber(
     event,
-    request.auth.artifacts.token as string
+    await getCoreApiToken()
   )
 
   const sealResult = await sealOriginalBirthRecord(declaration, event)
@@ -501,18 +491,9 @@ async function sealOriginalBirthRecord(
   declaration: ReturnType<typeof aggregateActionDeclarations>,
   adoptionEvent: EventDocument
 ): Promise<SealResult> {
-  const sealingToken = await getAdoptionSealingToken()
-
-  if (!sealingToken) {
-    return {
-      success: false,
-      reason: 'Unable to authenticate the sealing service'
-    }
-  }
-
   const brnField = declaration['adoptee.brn'] as SearchFieldValue | undefined
   const url = new URL('events', GATEWAY_URL).toString()
-  const client = createClient(url, `Bearer ${sealingToken}`)
+  const client = createClient(url, `Bearer ${await getCoreApiToken()}`)
 
   const birthRecord = await findBirthRecordByBrn(brnField, client)
 
@@ -540,7 +521,8 @@ async function sealOriginalBirthRecord(
       customActionType: 'SEAL',
       annotation: {
         reason: 'ADOPTION',
-        courtOrderReference: declaration['documents.courtOrder']
+        // The document stays with the adoption: core refuses another record's file
+        courtOrderReference: declaration['adoption.courtOrderNumber']
       }
     })
 
@@ -595,7 +577,7 @@ export async function onNameChangeRegisterHandler(
 ) {
   const registrationNumber = await generateRegistrationNumber(
     request.payload,
-    request.auth.artifacts.token as string
+    await getCoreApiToken()
   )
   return h.response({ registrationNumber }).code(200)
 }

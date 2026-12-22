@@ -35,7 +35,6 @@ import { Event, nameOrPlaceholder } from '@countryconfig/events/utils'
 
 export const deathEvent = defineConfig({
   id: Event.Death,
-  declaration: DEATH_DECLARATION_FORM,
   label: {
     defaultMessage: 'Death',
     description: 'This is what this event is referred as in the system',
@@ -234,6 +233,7 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.action.declare.label'
       },
+      declaration: DEATH_DECLARATION_FORM,
       review: DEATH_DECLARATION_REVIEW,
       deduplication: {
         id: 'death-deduplication',
@@ -262,24 +262,10 @@ export const deathEvent = defineConfig({
         }
       ],
       dialogCopy: {
-        notify: {
-          id: 'event.death.action.declare.notify.copy',
-          defaultMessage:
-            'You are about to formally notify the relevant Registration Office that a death event has occurred. Please confirm that the information provided is accurate before proceeding.',
-          description: 'Confirmation text for the notify action'
-        },
-        declare: {
-          id: 'event.death.action.declare.declare.copy',
-          defaultMessage:
-            'You are about to formally declare this death event. Once declared, the record will enter the verification and approval process.',
-          description: 'Confirmation text for the declare action'
-        },
-        register: {
-          id: 'event.death.action.declare.register.copy',
-          defaultMessage:
-            '<strong>WARNING!</strong>: By clicking "Register", you confirm that you have reviewed the record alongside supporting documentation in the Record tab. The record will proceed to be <strong>legally registered</strong> via the outbox. Further amends after registration can only be made via a legal correction process.',
-          description: 'Confirmation text for the register action'
-        }
+        id: 'event.death.action.declare.declare.copy',
+        defaultMessage:
+          'You are about to formally declare this death event. Once declared, the record will enter the verification and approval process.',
+        description: 'Confirmation text for the declare action'
       }
     },
     {
@@ -328,7 +314,7 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.custom.action.attest.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         defaultMessage:
           'Attesting this declaration confirms it has been reviewed and clears the attestation requirement.',
         description: 'Supporting copy for the Attest action',
@@ -369,7 +355,7 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.custom.action.validate-declaration.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         defaultMessage:
           'Approving this declaration confirms it as legally accepted and eligible for registration.',
         description:
@@ -420,7 +406,7 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.action.reject.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         id: 'rejectModal.description',
         defaultMessage:
           'Rejecting this declaration will return it to the submitter for updates. Please ensure a valid reason for rejection has been recorded.',
@@ -436,7 +422,7 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.action.register.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         id: 'event.death.action.register.supportingCopy',
         description: 'Confirmation text for the register action',
         defaultMessage:
@@ -495,7 +481,7 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.action.archive.label'
       },
-      supportingCopy: {
+      dialogCopy: {
         id: 'recordAudit.archive.confirmation.body',
         defaultMessage:
           'This will remove the declaration from the workqueue and change the status to Archive. To revert this change you will need to search for the declaration.',

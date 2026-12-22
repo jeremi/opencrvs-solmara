@@ -1244,7 +1244,7 @@
   dependencies:
     "@hapi/hoek" "9.x.x"
 
-"@hapi/boom@^10.0.0":
+"@hapi/boom@^10.0.0", "@hapi/boom@^10.0.1":
   version "10.0.1"
   resolved "https://registry.yarnpkg.com/@hapi/boom/-/boom-10.0.1.tgz#ebb14688275ae150aa6af788dbe482e6a6062685"
   integrity sha512-ERcCZaEjdH3OgSJlyjVk8pHIFeus91CjKP3v+MpgBNp5IvGzP2l/bRiD78nqYcKPaZdbKkK5vDBVPd2ohHBlsA==
@@ -1871,18 +1871,19 @@
   dependencies:
     "@octokit/openapi-types" "^18.0.0"
 
-"@opencrvs/mosip@2.2.0-rc.ab91cce":
-  version "2.2.0-rc.ab91cce"
-  resolved "https://registry.yarnpkg.com/@opencrvs/mosip/-/mosip-2.2.0-rc.ab91cce.tgz#5e4cfaf26d867a1353bc041795c073bfb81e2b1c"
-  integrity sha512-Q6LXtzyape6mdFAJApR08pjqr0SfUJXyGqfrj6FQ87KLgzI7KOno720cVPUPQP9byVSB/aiXw1YyONJN5AFiXQ==
+"@opencrvs/mosip@2.2.0-rc.3abcc43":
+  version "2.2.0-rc.3abcc43"
+  resolved "https://registry.yarnpkg.com/@opencrvs/mosip/-/mosip-2.2.0-rc.3abcc43.tgz#76d1cee1018a4529fa9fd78f89c3afaa0a49acde"
+  integrity sha512-5/kJMVMMsyh1igjwoqrx96mo25UKBUbdTluh0XLefNz5uQngA8hmIVB8/UwviDh57imbHJT50reUzJNuMCAy8Q==
   dependencies:
-    zod "^4.4.3"
+    zod "^4.6.5"
 
-"@opencrvs/toolkit@^2.2.0-rc.ab91cce":
-  version "2.2.0-rc.ab91cce"
-  resolved "https://registry.yarnpkg.com/@opencrvs/toolkit/-/toolkit-2.2.0-rc.ab91cce.tgz#d57b918321d1f21d800e7750a21b4a8932a483a1"
-  integrity sha512-SW/j6uoid+7QuTFQO7mKU8038tBNvyV6sqPw5sKryvR85hSysUyUfqDwJo5Jx9nhgaYWylfOFrmnvgBYMbCWew==
+"@opencrvs/toolkit@2.2.0-rc.3abcc43":
+  version "2.2.0-rc.3abcc43"
+  resolved "https://registry.yarnpkg.com/@opencrvs/toolkit/-/toolkit-2.2.0-rc.3abcc43.tgz#7b91273a294200b790edd570c8579dd0a8851f9f"
+  integrity sha512-uMpqQglClq71TbOhfphUZaoO0aUTGzBtsIchyL952syZhm/k6H9sNt7gEsmkmd5ALAGaDTYLdtTIzJ2OduJisg==
   dependencies:
+    "@hapi/boom" "^10.0.1"
     "@inquirer/prompts" "^8.3.0"
     "@octokit/core" "4.2.1"
     "@trpc/client" "11.4.3"
@@ -1903,10 +1904,9 @@
     prompts "^2.4.2"
     qs "6.15.2"
     ssh2 "^1.17.0"
-    superjson "1.9.0-0"
     ts-morph "^27.0.2"
     uuid "^9.0.0"
-    zod "^4.4.3"
+    zod "^4.6.5"
     zod-openapi "^5.4.6"
 
 "@parcel/watcher-android-arm64@2.5.0":
@@ -5740,11 +5740,6 @@ locate-path@^6.0.0:
   dependencies:
     p-locate "^5.0.0"
 
-lodash.clonedeep@^4.5.0:
-  version "4.5.0"
-  resolved "https://registry.npmjs.org/lodash.clonedeep/-/lodash.clonedeep-4.5.0.tgz"
-  integrity sha512-H5ZhCF25riFd9uB5UCkVKo61m3S/xZk1x4wA6yp/L3RFP6Z/eHH1ymQcGLo7J3GMPfm0V/7m1tryHuGVxpqEBQ==
-
 lodash.merge@^4.6.2:
   version "4.6.2"
   resolved "https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz"
@@ -7662,14 +7657,6 @@ strip-json-comments@^3.1.0, strip-json-comments@^3.1.1:
   resolved "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz"
   integrity sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==
 
-superjson@1.9.0-0:
-  version "1.9.0-0"
-  resolved "https://registry.npmjs.org/superjson/-/superjson-1.9.0-0.tgz"
-  integrity sha512-JZHRiW+yFgzRSqf+iwKtycGqfpLnt9ct6Oa0D6/yqDt0rD+hQZMeMdk648M+oshlyv4VLpW82ZkiMdFlairdHA==
-  dependencies:
-    debug "^4.3.1"
-    lodash.clonedeep "^4.5.0"
-
 supports-color@^2.0.0:
   version "2.0.0"
   resolved "https://registry.npmjs.org/supports-color/-/supports-color-2.0.0.tgz"
@@ -8321,7 +8308,7 @@ zod@^4.2.1:
   resolved "https://registry.npmjs.org/zod/-/zod-4.3.6.tgz"
   integrity sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==
 
-zod@^4.4.3:
-  version "4.4.3"
-  resolved "https://registry.yarnpkg.com/zod/-/zod-4.4.3.tgz#b680f172885d18bbebf21a834ea25e55a1bbf356"
-  integrity sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==
+zod@^4.6.5:
+  version "4.6.7"
+  resolved "https://registry.yarnpkg.com/zod/-/zod-4.6.7.tgz#e806cf64a7f4e37635ce9f2f52c04c3766f75e5b"
+  integrity sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==
