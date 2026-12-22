@@ -9,6 +9,7 @@ import {
   EventDocument
 } from '@opencrvs/toolkit/events'
 import { Event } from '@countryconfig/events/utils'
+import { COUNTRY_CODE } from '@countryconfig/country'
 
 const recipient: Recipient = {
   name: {
@@ -143,15 +144,15 @@ const RequestBirthNotificationAction = {
       middlename: ''
     },
     'mother.address': {
-      country: 'FAR',
+      country: COUNTRY_CODE,
       addressType: 'DOMESTIC',
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'informant.email': 'rouge@portgas.com',
     'informant.phoneNo': '0734231245',
-    'father.nationality': 'FAR',
+    'father.nationality': COUNTRY_CODE,
     'informant.relation': 'MOTHER',
-    'mother.nationality': 'FAR',
+    'mother.nationality': COUNTRY_CODE,
     'father.addressSameAs': 'YES'
   },
   annotation: {},
@@ -179,15 +180,15 @@ const RequestBirthDeclarationAction = {
       middlename: ''
     },
     'mother.address': {
-      country: 'FAR',
+      country: COUNTRY_CODE,
       addressType: 'DOMESTIC',
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'informant.email': 'rouge@portgas.com',
     'informant.phoneNo': '0734231245',
-    'father.nationality': 'FAR',
+    'father.nationality': COUNTRY_CODE,
     'informant.relation': 'MOTHER',
-    'mother.nationality': 'FAR',
+    'mother.nationality': COUNTRY_CODE,
     'father.addressSameAs': 'YES'
   },
   annotation: {},
@@ -215,15 +216,15 @@ const BirthDeclarationAction = {
       middlename: ''
     },
     'mother.address': {
-      country: 'FAR',
+      country: COUNTRY_CODE,
       addressType: 'DOMESTIC',
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'informant.email': 'rouge@portgas.com',
     'informant.phoneNo': '0734231245',
-    'father.nationality': 'FAR',
+    'father.nationality': COUNTRY_CODE,
     'informant.relation': 'MOTHER',
-    'mother.nationality': 'FAR',
+    'mother.nationality': COUNTRY_CODE,
     'father.addressSameAs': 'YES'
   },
   annotation: {},
@@ -284,7 +285,7 @@ const RequestDeathNotificationAction = {
     'informant.phoneNo': '0734231245',
 
     'deceased.address': {
-      country: 'FAR',
+      country: COUNTRY_CODE,
       addressType: 'DOMESTIC',
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
@@ -330,16 +331,16 @@ const RequestDeathDeclarationAction = {
     'informant.phoneNo': '0734231245',
 
     'deceased.address': {
-      country: 'FAR',
+      country: COUNTRY_CODE,
       addressType: 'DOMESTIC',
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'eventDetails.date': '2025-08-19',
     'spouse.dobUnknown': true,
     'informant.relation': 'SPOUSE',
-    'spouse.nationality': 'FAR',
+    'spouse.nationality': COUNTRY_CODE,
     'deceased.dobUnknown': true,
-    'deceased.nationality': 'FAR',
+    'deceased.nationality': COUNTRY_CODE,
     'spouse.addressSameAs': 'YES',
     'eventDetails.placeOfDeath': 'DECEASED_USUAL_RESIDENCE',
     'eventDetails.causeOfDeathEstablished': false
@@ -384,16 +385,16 @@ const DeathDeclarationAction = {
     'informant.phoneNo': '0734231245',
 
     'deceased.address': {
-      country: 'FAR',
+      country: COUNTRY_CODE,
       addressType: 'DOMESTIC',
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'eventDetails.date': '2025-08-19',
     'spouse.dobUnknown': true,
     'informant.relation': 'SPOUSE',
-    'spouse.nationality': 'FAR',
+    'spouse.nationality': COUNTRY_CODE,
     'deceased.dobUnknown': true,
-    'deceased.nationality': 'FAR',
+    'deceased.nationality': COUNTRY_CODE,
     'spouse.addressSameAs': 'YES',
     'eventDetails.placeOfDeath': 'DECEASED_USUAL_RESIDENCE',
     'eventDetails.causeOfDeathEstablished': false

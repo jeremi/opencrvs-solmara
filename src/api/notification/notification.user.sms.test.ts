@@ -48,8 +48,13 @@ describe('User notification - sms', () => {
       await server.server
         .inject({
           method: 'POST',
-          url: `/triggers/user/${event}`,
-          payload
+          url: `/trigger/user/${event}`,
+          payload,
+          auth: {
+            strategy: 'jwt',
+            credentials: {},
+            artifacts: { token: 'mock-token' }
+          }
         })
         .catch(() => {})
       expect((fetch as any).mock.calls[1][1].body).toMatchSnapshot()

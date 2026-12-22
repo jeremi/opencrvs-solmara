@@ -46,13 +46,9 @@ vi.mock('@opencrvs/toolkit/api', () => ({
   }))
 }))
 
-vi.mock('nanoid', () => {
-  return {
-    customAlphabet: vi.fn(() => {
-      return vi.fn(() => 'P4JPMNEW3ZM3')
-    })
-  }
-})
+vi.mock('../registration/registrationNumber', () => ({
+  generateRegistrationNumber: vi.fn(async () => 'BR-XS-0202-2026-000001')
+}))
 
 import fetch from 'node-fetch'
 import { informantNotificationTestData } from './testData'
