@@ -52,7 +52,7 @@ yarn test:compilation
 yarn lint
 ```
 
-The tests also check that every office, facility and staff member points at a real place, and that nothing from Farajaland is left.
+The tests also check that every office, facility and staff member points at a real place, and that names and places from Farajaland do not come back.
 
 ## Use it for your own country
 

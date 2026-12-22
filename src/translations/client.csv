@@ -2406,3 +2406,8 @@ unit.years,,Years,Années
 form.field.label.searchBRN.invalid,Error message for invalid value,Must be a birth registration number such as BR-XS-0202-2026-000668,"Doit être un numéro d'acte de naissance, par exemple BR-XS-0202-2026-000668"
 event.marriage.label,,Marriage,Mariage
 event.nameChange.label,,Name Change,Changement de nom
+event.marriage.action.declare.form.section.informant.field.phoneNo.error,,Must be a mobile number such as +28672041836,"Doit être un numéro de téléphone mobile, par exemple +28672041836"
+event.adoption.action.declare.form.section.informant.field.phoneNo.error,,Must be a mobile number such as +28672041836,"Doit être un numéro de téléphone mobile, par exemple +28672041836"
+event.name-change.action.declare.form.section.informant.field.phoneNo.error,,Must be a mobile number such as +28672041836,"Doit être un numéro de téléphone mobile, par exemple +28672041836"
+form.field.error.adoptee.brnSearch.invalid,,Must be a birth registration number such as BR-XS-0202-2026-000668,Doit correspondre à un acte de naissance enregistré
+form.field.error.subject.brnSearch.invalid,,Must be a birth registration number such as BR-XS-0202-2026-000668,Doit correspondre à un acte de naissance enregistré

@@ -3,6 +3,7 @@ set -euo pipefail
 
 # NOTE!
 # This setup is ran before core migrations. Therefore you CAN NOT refer to the tables or data in core.
+# The one exception is the grant on app.users at the end, skipped until that table exists.
 
 # Configuration
 : "${POSTGRES_HOST:=localhost}"
@@ -135,6 +136,8 @@ SELECT to_regclass('app.users') IS NOT NULL AS has_users \gset
 \if :has_users
 GRANT USAGE ON SCHEMA app TO "$ANALYTICS_POSTGRES_USER";
 GRANT SELECT (id, firstname, surname, role, status, office_id) ON app.users TO "$ANALYTICS_POSTGRES_USER";
+\else
+\echo 'app.users does not exist yet: run this script again after the core migrations, or the leaderboards fail'
 \endif
 EOSQL
 
