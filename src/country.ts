@@ -18,3 +18,7 @@ export const PHONE_NUMBER_PATTERN = '^\\+286[78][0-9]{7}$'
 
 /** The number printed on the national ID card. */
 export const NATIONAL_ID_PATTERN = '^[0-9]{10}$'
+
+/** Birth registration number, such as `BR-XS-0202-2026-000668`. */
+export const BIRTH_REGISTRATION_NUMBER_PATTERN =
+  '^BR-XS-[0-9]{4}-[0-9]{4}-[0-9]{6}$'

@@ -29,7 +29,10 @@ import {
   getNestedFieldValidators,
   protectedBirthRecordNotice
 } from '@countryconfig/events/utils'
-import { COUNTRY_CODE } from '@countryconfig/country'
+import {
+  BIRTH_REGISTRATION_NUMBER_PATTERN,
+  COUNTRY_CODE
+} from '@countryconfig/country'
 
 export const adoptionDetails = defineFormPage({
   id: 'adoptionDetails',
@@ -68,12 +71,12 @@ export const adoptionDetails = defineFormPage({
         validation: {
           validator: defineConditional({
             type: 'string',
-            pattern: '^[A-Za-z0-9]{12}$',
-            description: 'Must be alpha-numeric and 12 characters long'
+            pattern: BIRTH_REGISTRATION_NUMBER_PATTERN,
+            description: 'Must be a birth registration number'
           }),
           message: {
             defaultMessage:
-              'Invalid value: Must be alpha-numeric and 12 characters long',
+              'Must be a birth registration number such as BR-XS-0202-2026-000668',
             description: 'Error message for invalid value',
             id: 'form.field.error.adoptee.brnSearch.invalid'
           }

@@ -36,7 +36,10 @@ import {
   nationalIdValidator,
   passportValidator
 } from '@countryconfig/events/birth/validators'
-import { COUNTRY_CODE } from '@countryconfig/country'
+import {
+  BIRTH_REGISTRATION_NUMBER_PATTERN,
+  COUNTRY_CODE
+} from '@countryconfig/country'
 
 const GenderTypes = {
   MALE: 'male',
@@ -106,14 +109,14 @@ export const deceased = defineFormPage({
         validation: {
           validator: defineConditional({
             type: 'string',
-            pattern: '^[A-Za-z0-9]{12}$',
-            description: 'Must be alpha-numeric and 12 characters long'
+            pattern: BIRTH_REGISTRATION_NUMBER_PATTERN,
+            description: 'Must be a birth registration number'
           }),
           message: {
             defaultMessage:
-              'Invalid value: Must be alpha-numeric and 12 characters long',
+              'Must be a birth registration number such as BR-XS-0202-2026-000668',
             description: 'Error message for invalid value',
-            id: 'tennis-club-membership.searchField.validation.invalid'
+            id: 'form.field.label.searchBRN.invalid'
           }
         },
         indicators: {
