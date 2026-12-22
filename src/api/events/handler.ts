@@ -202,6 +202,7 @@ export async function onBirthCorrectionActionHandler(
   try {
     if (!childHasNid) {
       await mosipInteropClient.register({
+        eventId: event.id,
         trackingId: event.trackingId,
         requestFields: {
           birthCertificateNumber,
@@ -347,6 +348,12 @@ export async function onDivorceRegisterHandler(
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
 
+  // Take the number first: a dissolved marriage cannot be dissolved again on a retry
+  const registrationNumber = await generateRegistrationNumber(
+    event,
+    request.auth.artifacts.token as string
+  )
+
   const dissolveResult = await dissolveMarriageRecord(declaration, event)
 
   if (!dissolveResult.success) {
@@ -355,10 +362,6 @@ export async function onDivorceRegisterHandler(
 
   // MARRIAGE DISSOLVED — Return a new registration number for the divorce event
 
-  const registrationNumber = await generateRegistrationNumber(
-    request.payload,
-    request.auth.artifacts.token as string
-  )
   return h.response({ registrationNumber }).code(200)
 }
 
@@ -474,16 +477,19 @@ export async function onAdoptionRegisterHandler(
   // SEALING BIRTH RECORD — Flag the linked birth record to be sealed
   const event = request.payload
   const declaration = aggregateActionDeclarations(event)
+
+  // Take the number first: a sealed birth record cannot be sealed again on a retry
+  const registrationNumber = await generateRegistrationNumber(
+    event,
+    request.auth.artifacts.token as string
+  )
+
   const sealResult = await sealOriginalBirthRecord(declaration, event)
 
   if (!sealResult.success) {
     return h.response({ reason: sealResult.reason }).code(400)
   }
 
-  const registrationNumber = await generateRegistrationNumber(
-    request.payload,
-    request.auth.artifacts.token as string
-  )
   return h.response({ registrationNumber }).code(200)
 }
 

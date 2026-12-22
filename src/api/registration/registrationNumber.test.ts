@@ -8,7 +8,7 @@
  *
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
-import { describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ActionStatus, EventDocument } from '@opencrvs/toolkit/events'
 import { BIRTH_REGISTRATION_NUMBER_PATTERN } from '../../country'
 
@@ -68,7 +68,11 @@ describe('registration number', () => {
         }
       ]
     }) as unknown as EventDocument
-  const year = new Date().getFullYear()
+  const year = 2027
+
+  // Already 2027 in Solmara, five hours ahead of UTC
+  beforeAll(() => vi.useFakeTimers({ now: new Date('2026-12-31T20:00:00Z') }))
+  afterAll(() => vi.useRealTimers())
 
   it('counts up within the event type, district and year', async () => {
     const first = await generateRegistrationNumber(event('birth'), 'token')
