@@ -127,6 +127,15 @@ CREATE TABLE IF NOT EXISTS analytics.registration_series (
 GRANT USAGE ON SCHEMA analytics TO "$ANALYTICS_POSTGRES_USER";
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA analytics TO "$ANALYTICS_POSTGRES_USER";
+
+-- The leaderboards count registrations per office and per registrar. They need
+-- these columns only, so phone numbers and email addresses stay unreadable.
+-- The table exists once the core migrations have run.
+SELECT to_regclass('app.users') IS NOT NULL AS has_users \gset
+\if :has_users
+GRANT USAGE ON SCHEMA app TO "$ANALYTICS_POSTGRES_USER";
+GRANT SELECT (id, firstname, surname, role, status, office_id) ON app.users TO "$ANALYTICS_POSTGRES_USER";
+\endif
 EOSQL
 
 echo "✅ Analytics schema initialized for database '$TARGET_DB'"
