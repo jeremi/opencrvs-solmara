@@ -26,7 +26,7 @@ const ALLOWED = [
 
 /** Names, places, people, codes and fees that belonged to Farajaland. */
 const FORBIDDEN =
-  /farajaland|['"\\]FAR\b|ibombo|chamakubi|sulaka|pualula|chuminga|\bilanga\b|\bisamba\b|\bisango\b|\bitambo\b|\birundu\b|\bfunabuli\b|\bklow\b|kalusha|mweene|j\.campbell|\bk\.bwalya\b|\+260|value: '\$\d/
+  /farajaland|['"\\]FAR\b|ibombo|chamakubi|sulaka|pualula|chuminga|\bilanga\b|\bisamba\b|\bisango\b|\bitambo\b|\birundu\b|\bfunabuli\b|\bklow\b|kalusha|mweene|j\.campbell|\bk\.bwalya\b|\+260|value: '\$\d|''USD''/
 
 const isText = (file: string) => !/\.(png|pdf|xlsx|db|ico)$/.test(file)
 
