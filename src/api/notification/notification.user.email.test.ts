@@ -10,6 +10,16 @@ vi.mock('node-fetch', () => {
   }
 })
 
+vi.mock(import('../application/application-config'), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    applicationConfig: {
+      ...actual.applicationConfig,
+      USER_NOTIFICATION_DELIVERY_METHOD: 'email'
+    }
+  }
+})
+
 const sendMailMock = vi.fn().mockResolvedValue({ messageId: 'mocked-id' })
 vi.mock('nodemailer', () => {
   return {

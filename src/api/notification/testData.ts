@@ -149,7 +149,7 @@ const RequestBirthNotificationAction = {
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'informant.email': 'rouge@portgas.com',
-    'informant.phoneNo': '0734231245',
+    'informant.phoneNo': '+28673423124',
     'father.nationality': COUNTRY_CODE,
     'informant.relation': 'MOTHER',
     'mother.nationality': COUNTRY_CODE,
@@ -185,7 +185,7 @@ const RequestBirthDeclarationAction = {
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'informant.email': 'rouge@portgas.com',
-    'informant.phoneNo': '0734231245',
+    'informant.phoneNo': '+28673423124',
     'father.nationality': COUNTRY_CODE,
     'informant.relation': 'MOTHER',
     'mother.nationality': COUNTRY_CODE,
@@ -221,7 +221,7 @@ const BirthDeclarationAction = {
       administrativeArea: 'afaead2b-7ef5-4adb-b4bf-3d2b8437c284'
     },
     'informant.email': 'rouge@portgas.com',
-    'informant.phoneNo': '0734231245',
+    'informant.phoneNo': '+28673423124',
     'father.nationality': COUNTRY_CODE,
     'informant.relation': 'MOTHER',
     'mother.nationality': COUNTRY_CODE,
@@ -282,7 +282,7 @@ const RequestDeathNotificationAction = {
     },
     'deceased.idType': 'NONE',
     'informant.email': 'toki@kozuki.com',
-    'informant.phoneNo': '0734231245',
+    'informant.phoneNo': '+28673423124',
 
     'deceased.address': {
       country: COUNTRY_CODE,
@@ -328,7 +328,7 @@ const RequestDeathDeclarationAction = {
     'deceased.gender': 'male',
     'deceased.idType': 'NONE',
     'informant.email': 'toki@kozuki.com',
-    'informant.phoneNo': '0734231245',
+    'informant.phoneNo': '+28673423124',
 
     'deceased.address': {
       country: COUNTRY_CODE,
@@ -382,7 +382,7 @@ const DeathDeclarationAction = {
     'deceased.gender': 'male',
     'deceased.idType': 'NONE',
     'informant.email': 'toki@kozuki.com',
-    'informant.phoneNo': '0734231245',
+    'informant.phoneNo': '+28673423124',
 
     'deceased.address': {
       country: COUNTRY_CODE,
