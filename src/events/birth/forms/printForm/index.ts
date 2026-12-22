@@ -151,7 +151,7 @@ export const BIRTH_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.birth.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$15.00'
+                value: 'St 150'
               }
             ]
           }
@@ -208,7 +208,7 @@ export const BIRTH_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.birth.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$7.00'
+                value: 'St 70'
               }
             ]
           }
@@ -257,7 +257,7 @@ export const BIRTH_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.birth.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$5.00'
+                value: 'St 50'
               }
             ]
           }

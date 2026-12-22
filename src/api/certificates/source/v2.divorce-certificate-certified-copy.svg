@@ -5,12 +5,12 @@
       <circle cx="200" cy="200" r="166" fill="white" />
       <circle cx="200" cy="200" r="154" fill="#F6EFF8" />
       <path d="M55.9 253.9L71.9 247.6L87.9 243.1L104.0 240.4L120.0 239.5L136.0 240.4L152.1 243.1L168.1 247.6L184.1 253.9L200.0 262.0L213.9 269.2L229.9 275.7L245.9 280.4L261.9 283.4L278.0 284.5L294.0 283.8L310.1 281.3L326.1 277.1L334.1 274.2A154 154 0 0 1 55.9 253.9Z" fill="#1F8A84" />
-      <path d="M58 295C100 275 150 276 200 304S300 333 342 313" fill="none" stroke="white" stroke-width="9" />
+      <path d="M71.9 289.6L83.9 286.1L95.9 283.5L108.0 282.0L120.0 281.5L132.0 282.0L144.1 283.5L156.1 286.1L168.1 289.6L180.1 294.2L192.0 299.7L202.0 305.1L213.9 311.2L225.9 316.2L237.9 320.3L249.9 323.3L261.9 325.4L274.0 326.4L286.0 326.4L292.0 326.0" fill="none" stroke="white" stroke-width="9" />
       <path d="M62 216L92 176L122 216M138 216L200 116L262 216M280 216L304 184L328 216" fill="none" stroke="#C98A12" stroke-width="15" stroke-miterlimit="8" />
     </g>
     <g clip-path="url(#clip1_2516_2652)">
         <text fill="#8D8D8D" style="white-space: pre" xml:space="preserve" font-family="Noto Sans"
-            font-size="6" font-weight="600" letter-spacing="0px"><tspan x="62" y="778.618">CAUTION : THERE ARE OFFENCES RELATING TO FALSIFYING OR ALTERING A CERTIFICATE AND USING OR POSSESSING A FALSE CERTIFICATE. A CERTIFICATE IS NOT </tspan><tspan x="62" y="788.618">PROOF OF IDENTITY / ATTENTION : IL EXISTE DES INFRACTIONS RELATIVES A LA FALSIFIATION OU &#xc0; LA MODIFICATION D&#39;UN CERTIFICAT ET A L&#39;UTILISATION OU </tspan><tspan x="62" y="798.618">LA POSSESSION D&#39;UN FAUX CERTIFICAT. UN CERTIFICAT N&#39;EST PAS UNE PREUVE D&#39;IDENTITE</tspan></text>
+            font-size="6" font-weight="600" letter-spacing="0px"><tspan x="62" y="778.618">CAUTION : THERE ARE OFFENCES RELATING TO FALSIFYING OR ALTERING A CERTIFICATE AND USING OR POSSESSING A FALSE CERTIFICATE. A CERTIFICATE IS NOT </tspan><tspan x="62" y="788.618">PROOF OF IDENTITY / ATTENTION : IL EXISTE DES INFRACTIONS RELATIVES A LA FALSIFICATION OU &#xc0; LA MODIFICATION D&#39;UN CERTIFICAT ET A L&#39;UTILISATION OU </tspan><tspan x="62" y="798.618">LA POSSESSION D&#39;UN FAUX CERTIFICAT. UN CERTIFICAT N&#39;EST PAS UNE PREUVE D&#39;IDENTITE</tspan></text>
     </g>
     <path d="M62 761.59V762.075H533.42V761.59V761.105H62V761.59Z" fill="#ECECEC" />
     <text fill="#222222" style="white-space: pre" xml:space="preserve" font-family="Noto Sans"
@@ -113,7 +113,7 @@
           <circle cx="200" cy="200" r="166" fill="white" />
           <circle cx="200" cy="200" r="154" fill="#F6EFF8" />
           <path d="M55.9 253.9L71.9 247.6L87.9 243.1L104.0 240.4L120.0 239.5L136.0 240.4L152.1 243.1L168.1 247.6L184.1 253.9L200.0 262.0L213.9 269.2L229.9 275.7L245.9 280.4L261.9 283.4L278.0 284.5L294.0 283.8L310.1 281.3L326.1 277.1L334.1 274.2A154 154 0 0 1 55.9 253.9Z" fill="#1F8A84" />
-          <path d="M58 295C100 275 150 276 200 304S300 333 342 313" fill="none" stroke="white" stroke-width="9" />
+          <path d="M71.9 289.6L83.9 286.1L95.9 283.5L108.0 282.0L120.0 281.5L132.0 282.0L144.1 283.5L156.1 286.1L168.1 289.6L180.1 294.2L192.0 299.7L202.0 305.1L213.9 311.2L225.9 316.2L237.9 320.3L249.9 323.3L261.9 325.4L274.0 326.4L286.0 326.4L292.0 326.0" fill="none" stroke="white" stroke-width="9" />
           <path d="M62 216L92 176L122 216M138 216L200 116L262 216M280 216L304 184L328 216" fill="none" stroke="#C98A12" stroke-width="15" stroke-miterlimit="8" />
         </g>
         <text fill="#222222" style="white-space: pre" xml:space="preserve" font-family="Noto Sans"

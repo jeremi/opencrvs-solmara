@@ -159,7 +159,7 @@ export const MARRIAGE_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.marriage.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$5.00'
+                value: 'St 50'
               }
             ]
           }
@@ -232,7 +232,7 @@ export const MARRIAGE_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.marriage.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$10.00'
+                value: 'St 100'
               }
             ]
           }

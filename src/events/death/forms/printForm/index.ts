@@ -152,7 +152,7 @@ export const DEATH_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.death.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$15.00'
+                value: 'St 150'
               }
             ]
           }
@@ -201,7 +201,7 @@ export const DEATH_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.death.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$5.00'
+                value: 'St 50'
               }
             ]
           }

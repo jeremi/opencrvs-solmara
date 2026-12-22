@@ -103,7 +103,7 @@ export const DIVORCE_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.divorce.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$0.00'
+                value: 'St 0'
               }
             ]
           }
@@ -154,7 +154,7 @@ export const DIVORCE_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
                   description: 'Title for the data entry',
                   id: 'event.divorce.action.certificate.form.section.collectPayment.fee.label'
                 },
-                value: '$10.00'
+                value: 'St 100'
               }
             ]
           }
