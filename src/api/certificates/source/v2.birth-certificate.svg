@@ -231,7 +231,7 @@
     <line x1="81.3999" y1="454.405" x2="512.08" y2="454.405" stroke="#ECECEC" stroke-width="0.97" />
     <text fill="#222222" xml:space="preserve" style="white-space: pre"
       font-family="Noto Sans" font-size="9.7" font-weight="bold" letter-spacing="0px">
-      <tspan x="88.6029" y="471.974">8.</tspan>
+      <tspan x="88.6029" y="471.974">7.</tspan>
     </text>
     <text fill="#222222" xml:space="preserve" style="white-space: pre"
       font-family="Noto Sans" font-size="9.7" font-weight="bold" letter-spacing="0px">
@@ -255,7 +255,7 @@
     <line x1="81.3999" y1="496.045" x2="512.08" y2="496.045" stroke="#ECECEC" stroke-width="0.97" />
     <text fill="#222222" xml:space="preserve" style="white-space: pre"
       font-family="Noto Sans" font-size="9.7" font-weight="bold" letter-spacing="0px">
-      <tspan x="88.6029" y="513.614">9.</tspan>
+      <tspan x="88.6029" y="513.614">8.</tspan>
     </text>
     <text fill="#222222" xml:space="preserve" style="white-space: pre"
       font-family="Noto Sans" font-size="9.7" font-weight="bold" letter-spacing="0px">
@@ -278,7 +278,7 @@
     <line x1="81.3999" y1="537.685" x2="512.08" y2="537.685" stroke="#ECECEC" stroke-width="0.97" />
     <text fill="#222222" xml:space="preserve" style="white-space: pre"
       font-family="Noto Sans" font-size="9.7" font-weight="bold" letter-spacing="0px">
-      <tspan x="83.0519" y="555.254">10.</tspan>
+      <tspan x="83.0519" y="555.254">9.</tspan>
     </text>
     <text fill="#222222" xml:space="preserve" style="white-space: pre"
       font-family="Noto Sans" font-size="9.7" font-weight="bold" letter-spacing="0px">
@@ -300,7 +300,7 @@
   <path d="M62.9698 159.22H532.45" stroke="#038E86" stroke-width="1.94" stroke-linecap="round" />
   <text fill="#038E86" xml:space="preserve" style="white-space: pre" font-family="Noto Sans"
     font-size="15.52" font-weight="bold" letter-spacing="3.88px">
-    <tspan x="200.256" y="184.002">No. {{$lookup $metadata 'legalStatuses.REGISTERED.registrationNumber'}}</tspan>
+    <tspan x="141.5" y="184.002">No. {{$lookup $metadata 'legalStatuses.REGISTERED.registrationNumber'}}</tspan>
   </text>
   <path d="M62.9698 196.74H532.45" stroke="#038E86" stroke-width="1.94" stroke-linecap="round" />
   <path d="M62.97 37H533.42" stroke="#DDDDDD" stroke-width="0.97" stroke-linecap="round" />
