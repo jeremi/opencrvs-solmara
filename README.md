@@ -38,7 +38,7 @@ The country code, name and number formats are in `src/country.ts`. `XSM` comes f
 
 Every demo account has the password `test`. Never use these accounts on a server that holds real records.
 
-OpenCRVS Core knows real countries and Farajaland. Until it accepts other fictional codes, Solmara is missing from the country lists in address and nationality fields, and password reset by phone does not send a code.
+OpenCRVS Core knows real countries and Farajaland. Until it accepts other fictional codes, Solmara is missing from the country lists in address and nationality fields, and password reset by phone does not send a code. Both are fixed on the branch [feat/configured-fictional-country](https://github.com/jeremi/opencrvs-core/tree/feat/configured-fictional-country) of our fork of OpenCRVS Core. Build the client and login packages from that branch.
 
 ## Registration numbers
 
