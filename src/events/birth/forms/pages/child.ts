@@ -28,12 +28,13 @@ import { not } from '@opencrvs/toolkit/conditionals'
 import {
   createSelectOptions,
   emptyMessage,
-  BIRTH_LATE_REGISTRATION_TARGET_DAYS,
   defaultStreetAddressConfiguration,
   getNestedFieldValidators
 } from '@countryconfig/events/utils'
 import { fullNameConfig } from '@countryconfig/events/birth/validators'
 import { COUNTRY_CODE } from '@countryconfig/country'
+import { declaredMoreThanAYearLate } from '@countryconfig/events/birth/evidence'
+import { PlaceOfBirth } from '@countryconfig/events/birth/place-of-birth'
 
 const GenderTypes = {
   MALE: 'male',
@@ -54,11 +55,7 @@ const AttendantAtBirth = {
   NONE: 'NONE'
 } as const
 
-export const PlaceOfBirth = {
-  HEALTH_FACILITY: 'HEALTH_FACILITY',
-  PRIVATE_HOME: 'PRIVATE_HOME',
-  OTHER: 'OTHER'
-} as const
+export { PlaceOfBirth }
 
 const genderMessageDescriptors = {
   MALE: {
@@ -260,15 +257,7 @@ export const child = defineFormPage({
       conditionals: [
         {
           type: ConditionalType.SHOW,
-          conditional: and(
-            not(
-              field('child.dob')
-                .isAfter()
-                .days(BIRTH_LATE_REGISTRATION_TARGET_DAYS)
-                .inPast()
-            ),
-            field('child.dob').isBefore().now()
-          )
+          conditional: declaredMoreThanAYearLate
         }
       ]
     },

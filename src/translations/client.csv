@@ -808,12 +808,6 @@ event.action.review-correction.label,Label for review correction button in dropd
 event.birth.action.approve.confirmationText,This is the confirmation text for the approve action,Approving this declaration confirms it as legally accepted and eligible for registration.,L'approbation de cette déclaration confirme qu'elle est légalement acceptée et éligible à l'enregistrement.
 event.birth.action.approve.label,This is shown as the action name anywhere the user can trigger the action from,Approve,Approuver
 event.birth.action.archive.label,Label for archive record button in dropdown menu,Archive,Aarchiver
-event.birth.action.certificate.form.section.collectPayment.data.label,Title for the data section,Payment details,Détails du paiement
-event.birth.action.certificate.form.section.collectPayment.fee.label,Title for the data entry,Fee,Frais
-event.birth.action.certificate.form.section.collectPayment.service.label,Title for the data entry,Service,Service
-event.birth.action.certificate.form.section.collectPayment.service.label.afterLateRegistrationTarget,Birth registration after 365 days of date of birth,Birth registration after 365 days of date of birth,Enregistrement de naissance après 365 jours de la date de naissance
-event.birth.action.certificate.form.section.collectPayment.service.label.beforeRegistrationTarget,Birth registration before 30 days of date of birth,Birth registration before 30 days of date of birth,Enregistrement de naissance avant 30 jours de la date de naissance
-event.birth.action.certificate.form.section.collectPayment.service.label.inBetweenRegistrationTargets,Birth registration after 30 days but before 365 days of date of birth,Birth registration after 30 days but before 365 days of date of birth,Enregistrement de naissance après 30 jours mais avant 365 jours de la date de naissance
 event.birth.action.certificate.form.section.requester.printInAdvance.label,This is the label for the print-in-advance of issuance field,Print in advance of issuance,Imprimer avant la délivrance
 event.birth.action.certificate.form.section.verifyIdentity.data.label,Label for identity verification data block,Identity details,Détails de l'identité
 event.birth.action.collect-certificate.label,This is shown as the action name anywhere the user can trigger the action from,Print,Imprimer
@@ -923,11 +917,6 @@ event.death.action.certificate.form.cancel,This is the label for the verificatio
 event.death.action.certificate.form.cancel.confirmation.body,This is the body for the verification cancellation modal,"Please be aware that if you proceed, you will be responsible for issuing a certificate without the necessary proof of ID from the collector","Veuillez noter que si vous continuez, vous serez responsable de la délivrance d'un certificat sans la preuve d'identité nécessaire du collecteur."
 event.death.action.certificate.form.cancel.confirmation.title,This is the title for the verification cancellation modal,Print without proof of ID?,Imprimer sans preuve d'identité ?
 event.death.action.certificate.form.label,This is what this form is referred as in the system,Death certificate collector,Collecteur de certificat de décès
-event.death.action.certificate.form.section.collectPayment.data.label,Title for the data section,Payment details,Détails du paiement
-event.death.action.certificate.form.section.collectPayment.fee.label,Title for the data entry,Fee,Frais
-event.death.action.certificate.form.section.collectPayment.service.label,Title for the data entry,Service,Service
-event.death.action.certificate.form.section.collectPayment.service.label.afterRegistrationTarget,Death registration after 45 days of date of death message,Death registration after 45 days of date of death,Enregistrement du décès après 45 jours de la date du décès
-event.death.action.certificate.form.section.collectPayment.service.label.beforeRegistrationTarget,Death registration before 45 days of date of death message,Death registration before 45 days of date of death,Enregistrement du décès avant 45 jours de la date du décès
 event.death.action.certificate.form.section.requester.label,This is the label for the field,Requester,Demandeur
 event.death.action.certificate.form.section.requester.other.label,This is the label for the field,Print and issue to someone else,Imprimer et délivrer à quelqu'un d'autre
 event.death.action.certificate.form.section.requester.printInAdvance.label,This is the label for the field,Print in advance,Imprimer à l'avance
@@ -940,8 +929,6 @@ event.death.action.correction.documents.supportingDocs.affidavit.label,Label for
 event.death.action.correction.documents.supportingDocs.courtDocument.label,Label for the court document option,Court Document,Document judiciaire
 event.death.action.correction.documents.supportingDocs.label,Label for the supporting documents field,Supporting documents,Documents justificatifs
 event.death.action.correction.documents.supportingDocs.other.label,Label for the other option,Other,Autre
-event.death.action.correction.fees.amount.label,Label for the amount field,Fee total,Frais totaux
-event.death.action.correction.fees.amount.prefix,Prefix for the amount field,St,St
 event.death.action.correction.form.cancel,This is the label for the verification cancellation button,Identity does not match,L'identité ne correspond pas
 event.death.action.correction.form.cancel.confirmation.body,This is the body for the verification cancellation modal,"Please be aware that if you proceed, you will be responsible for making a change to this record without the necessary proof of identification","Veuillez noter que si vous continuez, vous serez responsable d'apporter une modification à cet enregistrement sans la preuve d'identification nécessaire."
 event.death.action.correction.form.cancel.confirmation.title,This is the title for the verification cancellation modal,Correct without proof of ID?,Correction sans preuve d'identité ?
@@ -958,7 +945,6 @@ event.death.action.correction.form.requester.type.sonInLaw,This is the label for
 event.death.action.correction.form.requester.type.spouse,This is the label for the correction requester field,Spouse,Conjoint
 event.death.action.correction.form.section.details.divider.label,This is the title of the section,,
 event.death.action.correction.form.section.details.title,This is the title of the section,Correction details,Détails de la correction
-event.death.action.correction.form.section.fees.title,This is the title of the section,Collect fees,Collecter les frais
 event.death.action.correction.form.section.reason.title,This is the title of the section,Reason for correction,Raison de la correction
 event.death.action.correction.form.section.requester.brn.label,This is the label for the field,ID Number,Numéro d'identité
 event.death.action.correction.form.section.requester.father.label,This is the label for the field,Father,Père
@@ -2468,3 +2454,17 @@ user.profile.auditList.registrationRevoked,Description for registration revoked,
 event.birth.action.notify.label,This is shown as the action name anywhere the user can trigger the action from,Notify,Notifier
 event.birth.action.notify.form.label,This is what this form is referred as in the system,Birth notification form,Formulaire de notification de naissance
 event.birth.action.notify.form.review.title,Title of the form to show in review page,"Birth declaration for {child.name.firstname, select, __EMPTY__ {{child.name.surname, select, __EMPTY__ {No name provided} other {{child.name.surname}}}} other {{child.name.surname, select, __EMPTY__ {{child.name.firstname}} other {{child.name.firstname} {child.name.surname}}}}}","Déclaration de naissance pour {child.name.firstname, select, __EMPTY__ {{child.name.surname, select, __EMPTY__ {Aucun nom fourni} other {{child.name.surname}}}} other {{child.name.surname, select, __EMPTY__ {{child.name.firstname}} other {{child.name.firstname} {child.name.surname}}}}}"
+certificates.payment.label,Title for the data section,Payment details,Détails du paiement
+certificates.payment.service.label,Title for the data entry,Service,Service
+certificates.payment.fee.label,Title for the data entry,Fee,Frais
+certificates.payment.service.first,Service shown for the first certificate of an entry,First certificate,Premier certificat
+certificates.payment.service.further,Service shown for each certificate after the first,Further certificate,Certificat supplémentaire
+certificates.payment.fee.free,Fee shown for the first certificate of an entry,Free,Gratuit
+cancellation.ground.label,Label for the legal ground for cancelling a registration,Ground,Motif légal
+cancellation.ground.didNotTakePlace,Ground for cancelling a registration,The birth or death did not take place,La naissance ou le décès n'a pas eu lieu
+cancellation.ground.alreadyRegistered,Ground for cancelling a registration,It was already registered,L’événement était déjà enregistré
+event.birth.flag.evidence-of-birth-required,Flag label for a birth with no evidence yet,Medical evidence or two witnesses needed,Preuve médicale ou deux témoins requis
+event.birth.action.declare.form.section.documents.field.firstWitness.label,Label for the name of the first witness of a birth,First witness of the birth,Premier témoin de la naissance
+event.birth.action.declare.form.section.documents.field.secondWitness.label,Label for the name of the second witness of a birth,Second witness of the birth,Deuxième témoin de la naissance
+event.birth.custom.action.approve.field.firstProof.label,Label for the first proof of a birth declared late,First proof of the birth,Première preuve de la naissance
+event.birth.custom.action.approve.field.secondProof.label,Label for the second proof of a birth declared late,"Second proof, independent of the first","Deuxième preuve, indépendante de la première"

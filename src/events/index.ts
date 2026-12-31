@@ -1,15 +1,7 @@
-import { adoptionEvent } from './adoption'
 import { birthEvent } from './birth'
 import { deathEvent } from './death'
-import { divorceEvent } from './divorce'
 import { marriageEvent } from './marriage'
-import { nameChangeEvent } from './name-change'
 
-export const eventConfigs = [
-  birthEvent,
-  deathEvent,
-  marriageEvent,
-  divorceEvent,
-  adoptionEvent,
-  nameChangeEvent
-]
+// Divorce, adoption and name change are configured in this folder but not
+// offered: Solmara has no law for them yet.
+export const eventConfigs = [birthEvent, deathEvent, marriageEvent]

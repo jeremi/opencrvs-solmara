@@ -12,9 +12,12 @@
 import { TranslationConfig } from '@opencrvs/toolkit/events'
 import { createSelectOptions } from './select-options'
 
-export const BIRTH_REGISTRATION_TARGET_DAYS = 30
+// Civil Registration and Identity Act 2019: sections 7(1), 9(2) and 12(2).
+// The dashboards repeat these numbers in infrastructure/metabase.
+export const BIRTH_REGISTRATION_TARGET_DAYS = 90
 export const BIRTH_LATE_REGISTRATION_TARGET_DAYS = 365
-export const DEATH_REGISTRATION_TARGET_DAYS = 45
+export const DEATH_REGISTRATION_TARGET_DAYS = 14
+// Solmara has no law on marriage or divorce yet.
 export const MARRIAGE_REGISTRATION_TARGET_DAYS = 30
 export const DIVORCE_REGISTRATION_TARGET_DAYS = 30
 

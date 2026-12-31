@@ -22,6 +22,10 @@ type FontFamilyTypes = {
 }
 
 type JSONSchema = Record<string, any>
+import {
+  FURTHER_CERTIFICATE_FEE,
+  certificateAlreadyPrinted
+} from '@countryconfig/events/utils/certificate-fees'
 
 export interface ICertificateConfigData {
   id: string
@@ -49,6 +53,13 @@ export interface ICertificateConfigData {
         conditional: JSONSchema
       }[]
     | undefined
+}
+
+const FREE = { onTime: 0, late: 0, delayed: 0 }
+const FURTHER_COPY = {
+  onTime: FURTHER_CERTIFICATE_FEE,
+  late: FURTHER_CERTIFICATE_FEE,
+  delayed: FURTHER_CERTIFICATE_FEE
 }
 
 const notoSansFont: Record<string, FontFamilyTypes> = {
@@ -87,11 +98,7 @@ export async function certificateHandler(
         description: 'The label for a birth certificate'
       },
       isDefault: true,
-      fee: {
-        onTime: 5,
-        late: 7,
-        delayed: 15
-      },
+      fee: FREE,
       svgUrl: '/api/countryconfig/certificates/birth-certificate.svg',
       fonts: libreBaskervilleFont
     },
@@ -104,11 +111,7 @@ export async function certificateHandler(
         description: 'The label for a birth certificate'
       },
       isDefault: false,
-      fee: {
-        onTime: 0,
-        late: 11.5,
-        delayed: 17
-      },
+      fee: FURTHER_COPY,
       svgUrl:
         '/api/countryconfig/certificates/birth-certificate-certified-copy.svg',
       fonts: notoSansFont,
@@ -129,11 +132,7 @@ export async function certificateHandler(
         description: 'The label for a birth registration receipt'
       },
       isDefault: false,
-      fee: {
-        onTime: 0,
-        late: 12,
-        delayed: 18
-      },
+      fee: FREE,
       svgUrl: '/api/countryconfig/certificates/birth-registration-receipt.svg',
       fonts: notoSansFont
     },
@@ -146,11 +145,7 @@ export async function certificateHandler(
         description: 'The label for a death certificate'
       },
       isDefault: true,
-      fee: {
-        onTime: 3,
-        late: 5.7,
-        delayed: 12
-      },
+      fee: FREE,
       svgUrl: '/api/countryconfig/certificates/death-certificate.svg',
       fonts: notoSansFont
     },
@@ -163,11 +158,7 @@ export async function certificateHandler(
         description: 'The label for a death certificate'
       },
       isDefault: false,
-      fee: {
-        onTime: 0,
-        late: 9,
-        delayed: 14.5
-      },
+      fee: FURTHER_COPY,
       svgUrl:
         '/api/countryconfig/certificates/death-certificate-certified-copy.svg',
       fonts: notoSansFont,
@@ -224,11 +215,7 @@ export async function certificateHandler(
         description: 'The label for a birth certificate'
       },
       isDefault: true,
-      fee: {
-        onTime: 7,
-        late: 10.6,
-        delayed: 18
-      },
+      fee: FREE,
       svgUrl: '/api/countryconfig/certificates/v2.birth-certificate.svg',
       fonts: notoSansFont,
       conditionals: [
@@ -248,11 +235,7 @@ export async function certificateHandler(
         description: 'The label for a birth certificate'
       },
       isDefault: false,
-      fee: {
-        onTime: 7,
-        late: 10.6,
-        delayed: 18
-      },
+      fee: FURTHER_COPY,
       svgUrl:
         '/api/countryconfig/certificates/v2.birth-certificate-certified-copy.svg',
       fonts: notoSansFont,
@@ -277,13 +260,15 @@ export async function certificateHandler(
         description: 'The label for a death certificate'
       },
       isDefault: true,
-      fee: {
-        onTime: 7,
-        late: 10.6,
-        delayed: 18
-      },
+      fee: FREE,
       svgUrl: '/api/countryconfig/certificates/v2.death-certificate.svg',
-      fonts: notoSansFont
+      fonts: notoSansFont,
+      conditionals: [
+        {
+          type: 'SHOW',
+          conditional: not(certificateAlreadyPrinted)
+        }
+      ]
     },
     {
       id: 'v2.death-certified-certificate',
@@ -295,14 +280,16 @@ export async function certificateHandler(
         description: 'The label for a death certificate'
       },
       isDefault: false,
-      fee: {
-        onTime: 7,
-        late: 10.6,
-        delayed: 18
-      },
+      fee: FURTHER_COPY,
       svgUrl:
         '/api/countryconfig/certificates/v2.death-certificate-certified-copy.svg',
-      fonts: { ...notoSansFont, ...libreBaskervilleFont }
+      fonts: { ...notoSansFont, ...libreBaskervilleFont },
+      conditionals: [
+        {
+          type: 'SHOW',
+          conditional: certificateAlreadyPrinted
+        }
+      ]
     },
     {
       id: 'v2.marriage-certificate',
@@ -339,43 +326,6 @@ export async function certificateHandler(
       },
       svgUrl:
         '/api/countryconfig/certificates/v2.marriage-certificate-certified-copy.svg',
-      fonts: { ...notoSansFont, ...libreBaskervilleFont }
-    },
-    {
-      id: 'v2.divorce-certificate',
-      event: Event.Divorce,
-      isV2Template: true,
-      label: {
-        id: 'certificates.divorce.certificate',
-        defaultMessage: 'Divorce Certificate certified',
-        description: 'The label for a divorce certificate'
-      },
-      isDefault: false,
-      fee: {
-        onTime: 7,
-        late: 10.6,
-        delayed: 18
-      },
-      svgUrl: '/api/countryconfig/certificates/v2.divorce-certificate.svg',
-      fonts: { ...notoSansFont, ...libreBaskervilleFont }
-    },
-    {
-      id: 'v2.divorce-certified-certificate',
-      event: Event.Divorce,
-      isV2Template: true,
-      label: {
-        id: 'certificates.divorce.certificate.copy',
-        defaultMessage: 'Divorce Certificate certified copy',
-        description: 'The label for a divorce certificate'
-      },
-      isDefault: false,
-      fee: {
-        onTime: 7,
-        late: 10.6,
-        delayed: 18
-      },
-      svgUrl:
-        '/api/countryconfig/certificates/v2.divorce-certificate-certified-copy.svg',
       fonts: { ...notoSansFont, ...libreBaskervilleFont }
     }
   ]

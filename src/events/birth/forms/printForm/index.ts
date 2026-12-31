@@ -11,17 +11,12 @@
 
 import {
   and,
-  ConditionalType,
   defineActionForm,
   field,
-  FieldType,
   not,
   PageTypes
 } from '@opencrvs/toolkit/events'
-import {
-  BIRTH_REGISTRATION_TARGET_DAYS,
-  BIRTH_LATE_REGISTRATION_TARGET_DAYS
-} from '@countryconfig/events/utils'
+import { certificatePaymentFields } from '@countryconfig/events/utils/certificate-fees'
 import { printCertificateCollectors } from './collectors'
 import { printCertificateCollectorOther } from './collector-other'
 import { printCertificateCollectorIdentityVerify } from './collector-identity-verify'
@@ -104,166 +99,7 @@ export const BIRTH_CERTIFICATE_COLLECTOR_FORM = defineActionForm({
       conditional: not(
         field('collector.requesterId').isEqualTo('PRINT_IN_ADVANCE')
       ),
-      fields: [
-        {
-          id: 'collector.collect.payment.data.afterLateRegistrationTarget',
-          type: FieldType.DATA,
-          label: {
-            defaultMessage: 'Payment details',
-            description: 'Title for the data section',
-            id: 'event.birth.action.certificate.form.section.collectPayment.data.label'
-          },
-          conditionals: [
-            {
-              type: ConditionalType.SHOW,
-              conditional: and(
-                not(
-                  field('child.dob')
-                    .isAfter()
-                    .days(BIRTH_LATE_REGISTRATION_TARGET_DAYS)
-                    .inPast()
-                ),
-                field('child.dob').isBefore().now()
-              )
-            }
-          ],
-          configuration: {
-            data: [
-              {
-                id: 'service',
-                label: {
-                  defaultMessage: 'Service',
-                  description: 'Title for the data entry',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.service.label'
-                },
-                value: {
-                  defaultMessage:
-                    'Birth registration after 365 days of date of birth',
-                  description:
-                    'Birth registration after 365 days of date of birth message',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.service.label.afterLateRegistrationTarget'
-                }
-              },
-              {
-                id: 'fee',
-                label: {
-                  defaultMessage: 'Fee',
-                  description: 'Title for the data entry',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.fee.label'
-                },
-                value: 'St 150'
-              }
-            ]
-          }
-        },
-        {
-          id: 'collector.collect.payment.data.inBetweenRegistrationTargets',
-          type: FieldType.DATA,
-          analytics: true,
-          label: {
-            defaultMessage: 'Payment details',
-            description: 'Title for the data section',
-            id: 'event.birth.action.certificate.form.section.collectPayment.data.label'
-          },
-          conditionals: [
-            {
-              type: ConditionalType.SHOW,
-              conditional: and(
-                not(
-                  field('child.dob')
-                    .isAfter()
-                    .days(BIRTH_REGISTRATION_TARGET_DAYS)
-                    .inPast()
-                ),
-
-                field('child.dob')
-                  .isAfter()
-                  .days(BIRTH_LATE_REGISTRATION_TARGET_DAYS)
-                  .inPast(),
-                field('child.dob').isBefore().now()
-              )
-            }
-          ],
-          configuration: {
-            data: [
-              {
-                id: 'service',
-                label: {
-                  defaultMessage: 'Service',
-                  description: 'Title for the data entry',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.service.label'
-                },
-                value: {
-                  defaultMessage:
-                    'Birth registration after 30 days but before 365 days of date of birth',
-                  description:
-                    'Birth registration after 30 days but before 365 days of date of birth message',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.service.label.inBetweenRegistrationTargets'
-                }
-              },
-              {
-                id: 'fee',
-                label: {
-                  defaultMessage: 'Fee',
-                  description: 'Title for the data entry',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.fee.label'
-                },
-                value: 'St 70'
-              }
-            ]
-          }
-        },
-        {
-          id: 'collector.collect.payment.data.beforeRegistrationTarget',
-          type: FieldType.DATA,
-          label: {
-            defaultMessage: 'Payment details',
-            description: 'Title for the data section',
-            id: 'event.birth.action.certificate.form.section.collectPayment.data.label'
-          },
-          conditionals: [
-            {
-              type: ConditionalType.SHOW,
-              conditional: and(
-                field('child.dob')
-                  .isAfter()
-                  .days(BIRTH_REGISTRATION_TARGET_DAYS)
-                  .inPast(),
-                field('child.dob').isBefore().now()
-              )
-            }
-          ],
-          configuration: {
-            data: [
-              {
-                id: 'service',
-                label: {
-                  defaultMessage: 'Service',
-                  description: 'Title for the data entry',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.service.label'
-                },
-                value: {
-                  defaultMessage:
-                    'Birth registration before 30 days of date of birth',
-                  description:
-                    'Birth registration before 30 days of date of birth message',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.service.label.beforeRegistrationTarget'
-                }
-              },
-              {
-                id: 'fee',
-                label: {
-                  defaultMessage: 'Fee',
-                  description: 'Title for the data entry',
-                  id: 'event.birth.action.certificate.form.section.collectPayment.fee.label'
-                },
-                value: 'St 50'
-              }
-            ]
-          }
-        },
-        ...printBirthCredentialActionFields
-      ]
+      fields: [...certificatePaymentFields, ...printBirthCredentialActionFields]
     }
   ]
 })

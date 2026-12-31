@@ -30,10 +30,9 @@ export const roles: Role[] = [
       { type: 'record.edit', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.reject', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.archive', options: { declaredIn: 'administrativeArea' } },
-      { type: 'record.print-certified-copies', options: { registeredIn: 'administrativeArea', event: ['birth', 'death', 'marriage', 'divorce'], flags: { noneOf: ['sealed'] } } },
+      { type: 'record.print-certified-copies', options: { registeredIn: 'administrativeArea', event: ['birth', 'death', 'marriage'], flags: { noneOf: ['sealed'] } } },
       { type: 'record.request-correction', options: { registeredIn: 'administrativeArea', event: ['birth', 'death'], flags: { noneOf: ['sealed'] } } },
       { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['VALIDATE_DECLARATION', 'ESCALATE'], flags: { noneOf: ['sealed'] } } },
-      { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['REINSTATE_REVOKE_REGISTRATION'], placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['ISSUE_CERTIFIED_COPY', 'ISSUE_VERIFIABLE_CREDENTIAL'], flags: { noneOf: ['sealed'] } } },
       { type: 'record.custom-action', options: { event: ['death'], customActionTypes: ['VALIDATE_DECLARATION'], flags: { noneOf: ['sealed'] } } },
       {
@@ -69,9 +68,9 @@ export const roles: Role[] = [
       { type: 'record.archive', options: { declaredIn: 'administrativeArea' } },
       { type: 'record.review-duplicates', options: { placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.register', options: { placeOfEvent: 'administrativeArea' } },
-      { type: 'record.print-certified-copies', options: { registeredIn: 'administrativeArea', event: ['birth', 'death', 'marriage', 'divorce'], flags: { noneOf: ['sealed'] } } },
+      { type: 'record.print-certified-copies', options: { registeredIn: 'administrativeArea', event: ['birth', 'death', 'marriage'], flags: { noneOf: ['sealed'] } } },
       { type: 'record.correct', options: { registeredIn: 'administrativeArea', event: ['birth', 'death'], flags: { noneOf: ['sealed'] } } },
-      { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['ESCALATE', 'REINSTATE_REVOKE_REGISTRATION'], placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
+      { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['ESCALATE'], placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['ISSUE_CERTIFIED_COPY', 'ISSUE_VERIFIABLE_CREDENTIAL'], registeredIn: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.unassign-others', options: { flags: { noneOf: ['sealed'] } } },
       {
@@ -163,10 +162,10 @@ export const roles: Role[] = [
       { type: 'record.archive' },
       { type: 'record.review-duplicates' },
       { type: 'record.register' },
-      { type: 'record.print-certified-copies', options: { event: ['birth', 'death', 'marriage', 'divorce'] } },
+      { type: 'record.print-certified-copies', options: { event: ['birth', 'death', 'marriage'] } },
       { type: 'record.correct' },
       { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['REGISTRAR_GENERAL_FEEDBACK', 'REVOKE_REGISTRATION', 'REINSTATE_REVOKE_REGISTRATION', 'APPROVE_DECLARATION'] } },
-      { type: 'record.custom-action', options: { event: ['death'], customActionTypes: ['APPROVE_DECLARATION'] } },
+      { type: 'record.custom-action', options: { event: ['death'], customActionTypes: ['APPROVE_DECLARATION', 'REVOKE_REGISTRATION', 'REINSTATE_REVOKE_REGISTRATION'] } },
       { type: 'record.custom-action', options: { event: ['birth', 'death'], customActionTypes: ['ISSUE_VERIFIABLE_CREDENTIAL'] } },
       { type: 'record.unassign-others' }
     ])
@@ -190,9 +189,9 @@ export const roles: Role[] = [
       { type: 'record.read', options: { placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.reject', options: { placeOfEvent: 'administrativeArea' } },
       { type: 'record.archive', options: { placeOfEvent: 'administrativeArea' } },
-      { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['PROVINCIAL_REGISTER_FEEDBACK', 'REINSTATE_REVOKE_REGISTRATION', 'ESCALATE', 'ISSUE_VERIFIABLE_CREDENTIAL'], placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
+      { type: 'record.custom-action', options: { event: ['birth'], customActionTypes: ['PROVINCIAL_REGISTER_FEEDBACK', 'ESCALATE', 'ISSUE_VERIFIABLE_CREDENTIAL'], placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.custom-action', options: { event: ['birth', 'death'], customActionTypes: ['APPROVE_DECLARATION'], declaredIn: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
-      { type: 'record.print-certified-copies', options: { registeredIn: 'administrativeArea', event: ['birth', 'death', 'marriage', 'divorce'], flags: { noneOf: ['sealed'] } } },
+      { type: 'record.print-certified-copies', options: { registeredIn: 'administrativeArea', event: ['birth', 'death', 'marriage'], flags: { noneOf: ['sealed'] } } },
       { type: 'record.correct', options: { registeredIn: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       { type: 'record.unassign-others', options: { placeOfEvent: 'administrativeArea', flags: { noneOf: ['sealed'] } } },
       {

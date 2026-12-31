@@ -35,11 +35,9 @@ import { PlaceOfBirth } from './forms/pages/child'
 import { CORRECTION_FORM } from './forms/correctionForm'
 import { dedupConfig } from './dedupConfig'
 import * as verifiableCredentialActions from '@countryconfig/verifiable-credentials/issue-birth-credential-action'
-import {
-  Event,
-  BIRTH_LATE_REGISTRATION_TARGET_DAYS,
-  nameOrPlaceholder
-} from '@countryconfig/events/utils'
+import { Event, nameOrPlaceholder } from '@countryconfig/events/utils'
+import { cancellationGround } from '@countryconfig/events/utils/cancellation'
+import { declaredMoreThanAYearLate, evidenceOfBirthMissing } from './evidence'
 
 export const birthEvent = defineConfig({
   id: Event.Birth,
@@ -68,6 +66,15 @@ export const birthEvent = defineConfig({
         id: 'event.birth.flag.approval-required-for-late-registration',
         defaultMessage: 'Approval required for late registration',
         description: 'Flag label for approval required for late registration'
+      },
+      requiresAction: true
+    },
+    {
+      id: 'evidence-of-birth-required',
+      label: {
+        id: 'event.birth.flag.evidence-of-birth-required',
+        defaultMessage: 'Medical evidence or two witnesses needed',
+        description: 'Flag label for a birth with no evidence yet'
       },
       requiresAction: true
     },
@@ -377,15 +384,12 @@ export const birthEvent = defineConfig({
         {
           id: 'approval-required-for-late-registration',
           operation: 'add',
-          conditional: and(
-            not(
-              field('child.dob')
-                .isAfter()
-                .days(BIRTH_LATE_REGISTRATION_TARGET_DAYS)
-                .inPast()
-            ),
-            field('child.dob').isBefore().now()
-          )
+          conditional: declaredMoreThanAYearLate
+        },
+        {
+          id: 'evidence-of-birth-required',
+          operation: 'add',
+          conditional: evidenceOfBirthMissing
         },
         {
           id: 'validated',
@@ -431,6 +435,7 @@ export const birthEvent = defineConfig({
       },
       flags: [
         { id: 'validated', operation: 'remove' },
+        { id: 'evidence-of-birth-required', operation: 'remove' },
         { id: 'approval-required-for-late-registration', operation: 'remove' },
         { id: 'escalated-to-provincial-registrar', operation: 'remove' },
         { id: 'escalated-to-registrar-general', operation: 'remove' }
@@ -517,6 +522,27 @@ export const birthEvent = defineConfig({
         id: 'event.birth.action.approve.label'
       },
       form: [
+        // Section 9(2): two independent proofs of the birth.
+        {
+          id: 'firstProof',
+          type: FieldType.TEXT,
+          required: true,
+          label: {
+            defaultMessage: 'First proof of the birth',
+            description: 'Label for the first proof of a birth declared late',
+            id: 'event.birth.custom.action.approve.field.firstProof.label'
+          }
+        },
+        {
+          id: 'secondProof',
+          type: FieldType.TEXT,
+          required: true,
+          label: {
+            defaultMessage: 'Second proof, independent of the first',
+            description: 'Label for the second proof of a birth declared late',
+            id: 'event.birth.custom.action.approve.field.secondProof.label'
+          }
+        },
         {
           id: 'notes',
           type: 'TEXTAREA',
@@ -875,6 +901,7 @@ export const birthEvent = defineConfig({
         }
       ],
       form: [
+        cancellationGround,
         {
           id: 'reason',
           type: 'TEXTAREA',
@@ -972,6 +999,7 @@ export const birthEvent = defineConfig({
           conditional: and(
             flag('validated'),
             not(flag('approval-required-for-late-registration')),
+            not(flag('evidence-of-birth-required')),
             not(flag('escalated-to-provincial-registrar')),
             not(flag('escalated-to-registrar-general'))
           )

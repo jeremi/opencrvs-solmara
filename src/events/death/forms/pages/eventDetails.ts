@@ -9,6 +9,8 @@
  * Copyright (C) The OpenCRVS Authors located at https://github.com/opencrvs/opencrvs-core/blob/master/AUTHORS.
  */
 import {
+  event,
+  ActionType,
   AddressType,
   and,
   ConditionalType,
@@ -177,9 +179,10 @@ export const eventDetails = defineFormPage({
       }
     },
     {
+      // Optional: section 12(2) gives an outlying place until the next visit.
       id: 'eventDetails.reasonForLateRegistration',
       type: FieldType.TEXT,
-      required: true,
+      required: false,
       label: {
         defaultMessage: 'Reason for late registration',
         description: 'This is the label for the field',
@@ -188,15 +191,10 @@ export const eventDetails = defineFormPage({
       conditionals: [
         {
           type: ConditionalType.SHOW,
-          conditional: and(
-            not(
-              field('eventDetails.date')
-                .isAfter()
-                .days(DEATH_REGISTRATION_TARGET_DAYS)
-                .inPast()
-            ),
-            field('eventDetails.date').isBefore().now()
-          )
+          conditional: field('eventDetails.date')
+            .isBefore()
+            .days(DEATH_REGISTRATION_TARGET_DAYS)
+            .beforeAction(event.firstAction(ActionType.DECLARE))
         }
       ]
     },

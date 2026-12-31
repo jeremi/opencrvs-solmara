@@ -44,6 +44,28 @@ OpenCRVS Core knows real countries and Farajaland. Until it accepts other fictio
 
 A registration number looks like `BR-XS-0202-2026-004173`: the type of event, the country, the district of the office, the year and a sequence. The last number of each series is stored in the table `analytics.registration_series`. It cannot be worked out again, so include it in backups.
 
+## The law behind it
+
+Births and deaths follow Solmara's Civil Registration and Identity Act 2019. The Act is invented, like the country.
+
+| Section | Rule | Where it is set |
+|---|---|---|
+| 7 | Declare a birth within 90 days | `src/events/utils/constants.ts` |
+| 8 | Without medical evidence, name two witnesses before the birth is registered | `src/events/birth/evidence.ts` |
+| 9 | After one year: two proofs and the approval of the Provincial Registrar | `src/events/birth/evidence.ts`, `src/events/birth/index.ts` |
+| 12 | Declare a death within 14 days | `src/events/utils/constants.ts` |
+| 14 | The first certificate is free, a further one costs St 50 | `src/events/utils/certificate-fees.ts` |
+| 28 | Corrections are free. Only the Registrar General cancels or restores an entry | `src/events/utils/cancellation.ts`, `src/data-seeding/roles/roles.ts` |
+
+`src/events/registration-act.test.ts` checks these rules. The dashboards repeat the limits and fees in `infrastructure/metabase/metabase.init.db.sql`.
+
+Not covered yet:
+
+- Outlying places have longer to declare a birth or a death. The system does not know which places are outlying, so it counts 90 and 14 days everywhere. Nobody is refused for being late.
+- Solmara has no law on marriage. Marriages keep the settings of the original configuration.
+- Solmara has no law on divorce, adoption or change of name. These events are in `src/events` but are not offered.
+- The Act says nothing about sealing a record.
+
 ## Checks
 
 ```

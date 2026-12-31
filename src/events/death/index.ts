@@ -32,6 +32,7 @@ import { PlaceOfDeath } from './forms/pages/eventDetails'
 import { DEATH_CORRECTION_FORM } from './forms/correctionForm'
 import { dedupConfig } from './dedupConfig'
 import { Event, nameOrPlaceholder } from '@countryconfig/events/utils'
+import { cancellationGround } from '@countryconfig/events/utils/cancellation'
 
 export const deathEvent = defineConfig({
   id: Event.Death,
@@ -197,6 +198,15 @@ export const deathEvent = defineConfig({
         description: 'Flag label for attestation required'
       },
       requiresAction: true
+    },
+    {
+      id: 'revoked',
+      label: {
+        id: 'event.birth.flag.revoked',
+        defaultMessage: 'Revoked',
+        description: 'Flag label for revoked'
+      },
+      requiresAction: true
     }
   ],
   actionOrder: [
@@ -212,6 +222,8 @@ export const deathEvent = defineConfig({
     ActionType.DELETE,
     ActionType.PRINT_CERTIFICATE,
     ActionType.REQUEST_CORRECTION,
+    'REVOKE_REGISTRATION',
+    'REINSTATE_REVOKE_REGISTRATION',
     ActionType.UNASSIGN
   ],
   actions: [
@@ -460,7 +472,106 @@ export const deathEvent = defineConfig({
       flags: [
         { id: 'pending-first-certificate-issuance', operation: 'remove' }
       ],
+      conditionals: [
+        { type: ConditionalType.SHOW, conditional: not(flag('revoked')) }
+      ],
       printForm: DEATH_CERTIFICATE_COLLECTOR_FORM
+    },
+    {
+      type: ActionType.CUSTOM,
+      customActionType: 'REVOKE_REGISTRATION',
+      label: {
+        defaultMessage: 'Revoke registration',
+        description:
+          'This is shown as the action name anywhere the user can trigger the action from',
+        id: 'event.birth.action.revoke-registration.label'
+      },
+      icon: 'Briefcase',
+      dialogCopy: {
+        defaultMessage:
+          'Revoking this registration will invalidate the record and prevent its use for official purposes. This action should only be taken under lawful authority.',
+        description:
+          'This is the confirmation text for the revoke registration action',
+        id: 'event.birth.action.revoke-registration.supportingCopy'
+      },
+      auditHistoryLabel: {
+        defaultMessage: 'Revoked',
+        description:
+          'The label to show in audit history for the revoke registration action',
+        id: 'event.birth.action.revoke-registration.audit-history-label'
+      },
+      flags: [
+        { id: 'revoked', operation: 'add' },
+        { id: 'pending-first-certificate-issuance', operation: 'remove' }
+      ],
+      conditionals: [
+        {
+          type: ConditionalType.SHOW,
+          conditional: and(
+            status('REGISTERED'),
+            not(flag(InherentFlags.CORRECTION_REQUESTED)),
+            not(flag('revoked'))
+          )
+        }
+      ],
+      form: [
+        cancellationGround,
+        {
+          id: 'reason',
+          type: 'TEXTAREA',
+          required: true,
+          label: {
+            defaultMessage: 'Reason',
+            description:
+              'This is the label for the reason field for revoke registration action',
+            id: 'event.birth.custom.action.revoke-registration.field.reason.label'
+          }
+        }
+      ]
+    },
+    {
+      type: ActionType.CUSTOM,
+      customActionType: 'REINSTATE_REVOKE_REGISTRATION',
+      label: {
+        defaultMessage: 'Reinstate registration',
+        description:
+          'This is shown as the action name anywhere the user can trigger the action from',
+        id: 'event.birth.action.revoke-registration.label'
+      },
+      icon: 'ArchiveTray',
+      dialogCopy: {
+        defaultMessage:
+          'This will restore a previously revoked registration to active status.',
+        description:
+          'This is the confirmation text for the reinstate revoke registration action',
+        id: 'event.birth.action.revoke-registration.supportingCopy'
+      },
+      auditHistoryLabel: {
+        defaultMessage: 'Registration reinstated',
+        description:
+          'The label to show in audit history for the reinstate registration action',
+        id: 'event.birth.action.reinstate-registration.audit-history-label'
+      },
+      conditionals: [
+        {
+          type: ConditionalType.SHOW,
+          conditional: flag('revoked')
+        }
+      ],
+      flags: [{ id: 'revoked', operation: 'remove' }],
+      form: [
+        {
+          id: 'reason',
+          type: 'TEXTAREA',
+          required: true,
+          label: {
+            defaultMessage: 'Reason',
+            description:
+              'This is the label for the reason field for revoke registration action',
+            id: 'event.birth.custom.action.revoke-registration.field.reason.label'
+          }
+        }
+      ]
     },
     {
       type: ActionType.REQUEST_CORRECTION,
@@ -471,6 +582,9 @@ export const deathEvent = defineConfig({
           'This is shown as the action name anywhere the user can trigger the action from',
         id: 'event.death.action.request-correction.label'
       },
+      conditionals: [
+        { type: ConditionalType.SHOW, conditional: not(flag('revoked')) }
+      ],
       correctionForm: DEATH_CORRECTION_FORM
     },
     {

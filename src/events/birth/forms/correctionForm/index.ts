@@ -210,36 +210,6 @@ export const CORRECTION_FORM = defineActionForm({
           ]
         }
       ]
-    },
-    {
-      id: 'fees',
-      type: PageTypes.enum.FORM,
-      requireCompletionToContinue: true,
-      title: {
-        id: 'event.birth.action.correction.form.section.fees.title',
-        defaultMessage: 'Collect fees',
-        description: 'This is the title of the section'
-      },
-      fields: [
-        {
-          id: 'fees.amount',
-          type: FieldType.NUMBER,
-          required: true,
-          label: {
-            defaultMessage: 'Fee total',
-            description: 'Label for the amount field',
-            id: 'event.birth.action.correction.fees.amount.label'
-          },
-          configuration: {
-            min: 0,
-            prefix: {
-              defaultMessage: 'St',
-              description: 'Prefix for the amount field',
-              id: 'event.birth.action.correction.fees.amount.prefix'
-            }
-          }
-        }
-      ]
     }
   ]
 })

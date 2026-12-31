@@ -27,6 +27,11 @@ import {
 import { requireMotherDetails } from './mother'
 import { requireFatherDetails } from './father'
 import { InformantType } from './informant'
+import { witnessesNeeded } from '@countryconfig/events/birth/evidence'
+import {
+  fullNameConfig,
+  invalidNameValidator
+} from '@countryconfig/events/birth/validators'
 
 const IdType = {
   NATIONAL_ID: 'NATIONAL_ID',
@@ -78,6 +83,35 @@ const otherMessageDescriptors = {
 
 const otherOptions = createSelectOptions(Other, otherMessageDescriptors)
 
+// The record can be declared without them. It cannot be registered: see the
+// flag `evidence-of-birth-required`.
+const witnesses = [
+  {
+    id: 'documents.firstWitness',
+    label: {
+      defaultMessage: 'First witness of the birth',
+      description: 'Label for the name of the first witness of a birth',
+      id: 'event.birth.action.declare.form.section.documents.field.firstWitness.label'
+    }
+  },
+  {
+    id: 'documents.secondWitness',
+    label: {
+      defaultMessage: 'Second witness of the birth',
+      description: 'Label for the name of the second witness of a birth',
+      id: 'event.birth.action.declare.form.section.documents.field.secondWitness.label'
+    }
+  }
+].map(({ id, label }) => ({
+  id,
+  type: FieldType.NAME,
+  required: false,
+  label,
+  configuration: fullNameConfig,
+  validation: [invalidNameValidator(id)],
+  conditionals: [{ type: ConditionalType.SHOW, conditional: witnessesNeeded }]
+}))
+
 export const documents = defineFormPage({
   id: 'documents',
   type: PageTypes.enum.FORM,
@@ -110,6 +144,7 @@ export const documents = defineFormPage({
         id: 'event.birth.action.declare.form.section.documents.field.proofOfBirth.label'
       }
     },
+    ...witnesses,
     {
       id: 'documents.proofOfMother',
       type: FieldType.FILE_WITH_OPTIONS,
