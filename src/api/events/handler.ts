@@ -37,6 +37,7 @@ import {
 import { logger } from '@countryconfig/logger'
 import { generateRegistrationNumber } from '../registration/registrationNumber'
 import { createClient } from '@opencrvs/toolkit/api'
+import { mayApproveCorrection } from './correction-approval'
 import { Event } from '@countryconfig/events/utils'
 import { getCoreApiToken } from '../core-api-token'
 
@@ -150,6 +151,10 @@ export async function onBirthCorrectionActionHandler(
   request: ActionConfirmationRequest,
   h: Hapi.ResponseToolkit
 ) {
+  if (!mayApproveCorrection(request.payload)) {
+    return h.response().code(400)
+  }
+
   // Used in local development to disable MOSIP registration dependency
   if (NO_MOSIP) {
     return h.response({}).code(200)
@@ -269,6 +274,17 @@ export async function onBirthCorrectionActionHandler(
       })
       .code(400)
   }
+}
+
+export async function onDeathCorrectionActionHandler(
+  request: ActionConfirmationRequest,
+  h: Hapi.ResponseToolkit
+) {
+  if (!mayApproveCorrection(request.payload)) {
+    return h.response().code(400)
+  }
+
+  return onDeathActionHandler(request, h)
 }
 
 export async function onDeathActionHandler(

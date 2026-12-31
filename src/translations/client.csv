@@ -431,7 +431,7 @@ correction.certificate.corrector.idCheck,The title for id check component,Verify
 correction.certificate.corrector.idCheckVerify,The label for id check component action when verify details,Verified,Vérifié
 correction.certificate.corrector.idCheckWithoutVerify,The label for id check component action when does not verify details,Identity does not match,L'identité ne correspond pas
 correction.certificate.corrector.otherIdCheck,The title for other id check component,Check proof of ID,Avez-vous vérifié leur preuve d'identification ?
-correction.correctRecordDialog.description,The description for the dialog when record correction sent by a registrar,Approving this correction will permanently update the official record.,L'approbation de cette correction mettra définitivement à jour le registre officiel.
+correction.correctRecordDialog.description,The description for the dialog when record correction sent by a registrar,The record changes at once, unless a Provincial Registrar must approve the correction first.,"L'acte est modifié immédiatement, sauf si un officier provincial doit d'abord approuver la correction."
 correction.correctRecordDialog.title,The title for the dialog when record correction sent by a registrar,Correct record?,enregistrement correct?
 correction.correctionForApprovalDialog.actions.cancel,The cancel button for the dialog when record correction sent by registration agent for approval,Cancel,Annuler
 correction.correctionForApprovalDialog.actions.send,The send button for the dialog when record correction sent by registration agent for approval,Confirm,Confirmer
@@ -465,7 +465,13 @@ correction.label.verifyIdentity.confirm,Label for verification of identity in co
 correction.name,Certificate correction section name,Correction,Correction
 correction.reason.additionalComment,Label for any additional comment for correction reason form,Comments,Un commentaire supplémentaire ?
 correction.reason.clericalError,Label for clerical error for correction reason form,Myself or an agent made a mistake (Clerical error),Moi-même ou un agent avons fait une erreur (erreur d'écriture)
+correction.reason.document.label,Label for the document that shows a copying mistake,Which document that you already hold shows the mistake?,Quel document déjà en votre possession montre la faute ?
 correction.reason.error,Error for reason form,Reason for change,Veuillez indiquer la raison du changement
+correction.reason.heard.helperText,Explains which corrections a second person must approve,"A change to a date, a parent or a person’s identity needs this, and then goes to a Provincial Registrar for approval.","Une modification de date, de parent ou d'identité l'exige, puis elle est transmise à un officier provincial pour approbation."
+correction.reason.heard.label,Label for whether the others named in the entry were heard,Have the other people named in the entry been able to respond?,Les autres personnes nommées dans l'acte ont-elles pu répondre ?
+correction.reason.heard.notFound,Someone named in the entry could not be found,Someone could not be found,Une personne n'a pas pu être retrouvée
+correction.reason.heard.notNeeded,The correction does not need others to be heard,Not needed for this change,Pas nécessaire pour cette modification
+correction.reason.heard.yes,The others named in the entry could respond,Yes,Oui
 correction.reason.judicialOrder,Label for judicial order for correction reason form,Requested to do so by the court (Judicial order),requis par le tribunal (Ordonnance judiciaire)
 correction.reason.materialError,Label for material error for correction reason form,Informant provided incorrect information (Material error),L'informateur a fourni des informations incorrectes (erreur matérielle)
 correction.reason.materialOmission,Label for material omission for correction reason form,Informant did not provide this information (Material omission),L'informateur n'a pas fourni cette information (Omission matérielle)
@@ -812,6 +818,7 @@ event.birth.action.certificate.form.section.requester.printInAdvance.label,This 
 event.birth.action.certificate.form.section.verifyIdentity.data.label,Label for identity verification data block,Identity details,Détails de l'identité
 event.birth.action.collect-certificate.label,This is shown as the action name anywhere the user can trigger the action from,Print,Imprimer
 event.birth.action.correction.form.section.requester.identity.verify.title,This is the title of the section,Verify their identity,Vérifier l'identité
+event.birth.action.correction.reason.option.clericalError.label,Label for the clerical error option,"Mistake in spelling or copying, shown by a document we already hold","Faute d'orthographe ou de copie, démontrée par un document que nous détenons déjà"
 event.birth.action.declare.form.label,This is what this form is referred as in the system,Birth decalration form,Birth decalration form
 event.birth.action.declare.form.review.comment.label,Label for the comment field in the review section,Comment,Commentaire
 event.birth.action.declare.form.review.print.label,Label for the print button in the review section,Print certificate in advance of registration,Imprimer le certificat avant l'enregistrement
@@ -960,7 +967,7 @@ event.death.action.correction.form.section.requester.relationship.placeholder,Th
 event.death.action.correction.form.section.supporting-documents.title,This is the title of the section,Upload supporting documents,Télécharger les documents justificatifs
 event.death.action.correction.form.section.verifyIdentity.data.label,Title for the data section,,
 event.death.action.correction.form.verify,This is the label for the verification button,Verified,Vérifié
-event.death.action.correction.reason.option.clericalError.label,Label for the clerical error option,Myself or an agent made a mistake (Clerical error),Une erreur a été commise par moi-même ou un agent (Erreur administrative)
+event.death.action.correction.reason.option.clericalError.label,Label for the clerical error option,"Mistake in spelling or copying, shown by a document we already hold","Faute d'orthographe ou de copie, démontrée par un document que nous détenons déjà"
 event.death.action.correction.reason.option.judicialOrder.label,Label for the judicial order option,Requested to do so by the court (Judicial order),Demandé par le tribunal (Ordonnance judiciaire)
 event.death.action.correction.reason.option.materialError.label,Label for the material error option,Informant provided incorrect information (Material error),L'informateur a fourni des informations incorrectes (Erreur matérielle)
 event.death.action.correction.reason.option.materialOmission.label,Label for the material omission option,Informant did not provide this information (Material omission),L'informateur n'a pas fourni cette information (Omission matérielle)

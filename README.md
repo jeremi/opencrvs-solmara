@@ -56,14 +56,16 @@ Births and deaths follow Solmara's Civil Registration and Identity Act 2019. The
 | 12 | Declare a death within 14 days | `src/events/utils/constants.ts` |
 | 14 | The first certificate is free, a further one costs St 50 | `src/events/utils/certificate-fees.ts` |
 | 28 | Corrections are free. Only the Registrar General cancels or restores an entry | `src/events/utils/cancellation.ts`, `src/data-seeding/roles/roles.ts` |
+| 28(10) to (12) | A change to a date, a parent or an identity waits for a Provincial Registrar who did not ask for it. A registrar alone may correct a mistake in spelling or copying by naming the document that shows it | `src/api/events/correction-approval.ts`, `src/events/utils/correction-reason.ts` |
 
-`src/events/registration-act.test.ts` checks these rules. The dashboards repeat the limits and fees in `infrastructure/metabase/metabase.init.db.sql`.
+`src/events/registration-act.test.ts` and `src/api/events/correction-approval.test.ts` check these rules. The dashboards repeat the limits and fees in `infrastructure/metabase/metabase.init.db.sql`.
 
 Not covered yet:
 
 - Outlying places have longer to declare a birth or a death. The system does not know which places are outlying, so it counts 90 and 14 days everywhere. Nobody is refused for being late.
 - Solmara has no law on marriage. Marriages keep the settings of the original configuration.
 - Solmara has no law on divorce, adoption or change of name. These events are in `src/events` but are not offered.
+- The form asks whether the other people named in an entry could respond to a correction, and the Provincial Registrar sees the answer. The system does not check it, and does not count the Provincial Registrar's 10 days.
 - The Act says nothing about sealing a record.
 
 ## Checks

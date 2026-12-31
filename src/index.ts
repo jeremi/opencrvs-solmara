@@ -55,6 +55,7 @@ import {
   onBirthActionHandler,
   onBirthCorrectionActionHandler,
   onDeathActionHandler,
+  onDeathCorrectionActionHandler,
   onCustomActionHandler,
   onMarriageRegisterHandler,
   onDivorceRegisterHandler,
@@ -602,6 +603,17 @@ export async function createServer() {
       auth: 'core',
       tags: ['api', 'events'],
       description: 'Receives notifications on event actions'
+    }
+  })
+
+  server.route({
+    method: 'POST',
+    path: `/trigger/events/death/actions/${ActionType.APPROVE_CORRECTION}`,
+    handler: onDeathCorrectionActionHandler,
+    options: {
+      auth: 'core',
+      tags: ['api', 'events'],
+      description: 'Receives notifications on death correction approval actions'
     }
   })
 

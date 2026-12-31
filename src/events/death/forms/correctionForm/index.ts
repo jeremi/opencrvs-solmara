@@ -1,4 +1,8 @@
 import {
+  correctionDocument,
+  othersHeard
+} from '@countryconfig/events/utils/correction-reason'
+import {
   and,
   ConditionalType,
   defineActionForm,
@@ -57,7 +61,7 @@ export const DEATH_CORRECTION_FORM = defineActionForm({
               value: 'CLERICAL_ERROR',
               label: {
                 defaultMessage:
-                  'Myself or an agent made a mistake (Clerical error)',
+                  'Mistake in spelling or copying, shown by a document we already hold',
                 description: 'Label for the clerical error option',
                 id: 'event.death.action.correction.reason.option.clericalError.label'
               }
@@ -114,7 +118,9 @@ export const DEATH_CORRECTION_FORM = defineActionForm({
               conditional: field('reason.option').isEqualTo('OTHER')
             }
           ]
-        }
+        },
+        correctionDocument,
+        othersHeard
       ]
     },
     {
